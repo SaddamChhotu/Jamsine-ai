@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <title>Jasmine Skydive</title>
+  <link rel="stylesheet" href="floating-bar.css" />
+</head>
+<body>
+  <div class="pill-wrap">
+    <div class="pill-row">
+      <div class="drag-dot" title="Jasmine Skydive (Drag to move)">
+        <span class="dot" id="statusDot"></span>
+      </div>
+
+      <input id="promptInput" type="text" maxlength="1000" placeholder="Jasmine से क्या करवाना है? (Enter दबाएँ · Esc से रोकें)" autofocus />
+
+      <select id="modeSelect" class="mode-select" aria-label="Skydive Mode">
+        <option value="drive">🚀 Drive</option>
+        <option value="fast">⚡ Open</option>
+        <option value="dry">🧪 Plan</option>
+      </select>
+
+      <button id="goBtn" class="icon-btn send" type="button" title="Run / Steer">▶</button>
+      <button id="pauseBtn" class="icon-btn" type="button" title="Pause / Resume" hidden>⏸</button>
+      <button id="stopBtn" class="icon-btn danger" type="button" title="Stop Skydive" hidden>■</button>
+      <button id="fullBtn" class="icon-btn subtle" type="button" title="Skydive Settings & Panel">⚙</button>
+      <button id="hideBtn" class="icon-btn subtle" type="button" title="Hide (Ctrl+Shift+Space)">✕</button>
+    </div>
+
+    <div id="confirmRow" class="sub-row confirm" hidden>
+      <span id="confirmReason" class="sub-text"></span>
+      <div class="sub-actions">
+        <button id="approveBtn" class="mini-btn approve" type="button">Approve</button>
+        <button id="rejectBtn" class="mini-btn" type="button">Skip</button>
+      </div>
+    </div>
+
+    <div id="infoRow" class="sub-row info" hidden>
+      <span id="infoText" class="sub-text"></span>
+    </div>
+  </div>
+
+  <script src="floating-bar-ui.js"></script>
+</body>
+</html>

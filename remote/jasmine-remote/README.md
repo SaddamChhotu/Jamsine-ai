@@ -1,0 +1,18 @@
+# Jasmine Remote • Cloudflare Worker (Live Deployed: `cc4032b7-d2c1-4685-aaec-a913b72331db`)
+
+The v3.11.0 [Gemini budget](../../AI_HANDOVER/API_COST_MANAGER_AND_SMART_MODEL_ROUTER.md) runs on the laptop. No Worker, protocol or deployment change is needed.
+
+The [mobile call fix](../../PROJECT_HANDOVER.md#mobile-call-20261218) changes the desktop-served PWA only. The Cloudflare relay was not redeployed.
+
+The [18 December desktop integration fixes](../../PROJECT_HANDOVER.md#integration-fixes-20261218) keep the existing relay protocol. No Worker deployment is needed for these desktop changes.
+
+[Project Test and Installed Desktop](../../PROJECT_HANDOVER.md#desktop-sync-0c880dc2) both serve the v9 browser shell. The live Cloudflare Worker (`jasmine-mobile-remote`, deployed 17 Dec 2026 via `wrangler deploy -c remote/jasmine-remote/wrangler.jsonc --keep-vars`) forwards safe `4xxx` WebSocket close codes while preserving `env.JASMINE` (VPC Service) and `env.REMOTE_HOST`. Selected chat metadata, action responses, voice turn IDs and reminder events travel over the existing connection. Test a fresh browser session and a previously cached tab against Project Test. See the [protocol](../../mobile/MOBILE_ARCHITECTURE_AND_API.md) and [checks](../../AI_HANDOVER/AUDIT_FIXES.md).
+
+This is a private, single-desktop deployment. Keep the existing LAN and private tunnel paths. Do not reuse the chat Worker or publish the bridge itself.
+
+1. Run `node --test remote/jasmine-remote/worker.test.mjs remote/phone-approval.test.cjs tests/mobile-pwa-e2e.test.cjs tests/mobile-tunnel-qr.test.cjs tests/mobile-chat-history.test.cjs` at the project root. See `mobile/README.md` for full Browser PWA setup and mobile protocol docs.
+2. Configure a separate Worker with no logs, preview URLs or custom routes. Use a single VPC Service binding named `JASMINE` to the authorized laptop connector, HTTP 127.0.0.1 on the actual Jasmine bridge port (normally 18765). Do not grant a VPC Network binding.
+3. Set `REMOTE_HOST` to the exact lowercase Worker hostname without scheme or path. Set the secret `PAIR_SHA256` to the lowercase SHA-256 of the current 48-character pairing token encoded as UTF-8 with no newline. For manual provisioning only, open `local-verifier.html` offline from disk in a trusted browser without clipboard extensions or sync. Use the desktop Copy Pair Link button locally. Paste only the resulting verifier after the helper confirms success. Never upload the helper or include the token, QR, credential, personal profile or real request data in code, URLs, logs or review archives. The digest is a verifier, not a replacement for device approval. Rotate the verifier on token rotation.
+4. Use the existing desktop `JASMINE_TUNNEL_URL` setting with the exact HTTPS Worker origin for the Jasmine process only. Check the QR includes the HTTPS hostname and the pinned LAN fallback. Keep the previous configuration for rollback. The user must scan only a trusted QR shown locally. This is an authenticated reverse proxy. Cloudflare terminates TLS and can process traffic. This path does not implement peer-to-peer WebRTC.
+5. Confirm invalid credentials never contact the bridge. Verify VPC WebSocket upgrade, new-device sign-in, desktop approval, device-session reuse, voice, photo, screen, file operations, lock, logout, revocation, network changes, and restart. Check the Worker and tunnel limits before sustained audio or screen usage. A healthy connector alone does not prove WebSocket operation.
+6. Roll back by removing only the new Worker binding and reverting the process URL. Preserve paired sessions, existing Worker, private route and profile. Rescan the LAN QR if necessary.

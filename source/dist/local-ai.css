@@ -1,0 +1,18 @@
+.jlocal .jl-line {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jlocal select,.jlocal input {font:inherit;color:inherit;border:1px solid #385864;border-radius:10px;padding:10px 12px;background:#081118;flex:1;min-width:140px;max-width:100%;box-sizing:border-box}
+.jlocal .jl-guard {color:#a8f1d9;padding:10px 14px;background:#102e30;border-radius:10px;margin:0 0 16px}
+.jlocal button:disabled {opacity:.62;cursor:default}
+.jlocal [data-status] {margin-top:14px;color:#ffdc9d;overflow-wrap:anywhere}
+.jlocal [data-answer] {border:1px solid #285363;padding:14px;border-radius:12px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;user-select:text;max-height:35vh;overflow:auto;background:#0a141c}
+.jlocal .jp-tabs button {min-width:116px}
+.jfuture .jlocal-open {display:block;margin:8px 0;background:#184249;color:#abfff6;padding:8px 14px;border:1px solid #3f898c;border-radius:9px;cursor:pointer}
+
+.jv-local > input {width:100%;margin:4px 0 10px}
+.jv-local details {margin-top:16px;padding:12px 14px;background:#112b35;border-radius:12px}
+.jv-local summary {cursor:pointer;color:#91ece0;font-weight:600}
+.jv-local .jl-line {margin:8px 0}
+.jv-local [data-state],.jv-local [data-feedback] {color:#ffdc9d}
+.jv-local [data-entries] span {flex:1;min-width:100px;overflow-wrap:anywhere}
+.jv-local [data-entries] {max-height:23vh;overflow:auto}
+.jv-local [data-cancel] {border-color:#da9187;color:#ffc7c1}
+.jv-local [data-mic]:enabled {color:#83f2db}

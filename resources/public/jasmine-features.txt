@@ -1,0 +1,10 @@
+Chats and Projects • In the desktop sidebar search chat titles with Ctrl+K, organize chats in projects, archive and restore. Mini mode can open the chat list. A busy task may delay a switch. Check the selected chat and microphone after switching. Drafts during switching are not permanent backups.
+Files and reports • When available, read selectable PDF text in segments. Continue until the last segment, report scanned or missing pages. Check overlapping lines for on-screen reading. For a phone transfer ask which file if several match.
+Document Tools • JPG, PNG, WebP and PDF pages. Find a single face locally, crop a photo or signature, rotate, resize in px/mm/cm, set DPI and a maximum KB, preview and save a new JPG, PNG or one-page PDF. Multiple faces need manual selection. Desktop Voice commands include “डॉक्यूमेंट टूल्स खोलो”, “फोटो क्रॉप करो”, “50 केबी करो” and “प्रीव्यू बनाओ”. Keep the tool focused and confirm the file yourself.
+System Health & Backup • Dashboard, encrypted personal snapshots, export of a recovery copy, recovery controls and protected program rollback. A snapshot is not a full profile backup.
+Jasmine Studio • Review selected project files, stage and retest a proposed change, approve or undo supported edits. Optional local routine suggestions and build log help.
+Memory • Notes, tasks, reminders, preferences, review and pause controls. Private conversations are excluded from automatic learning.
+Voice and desktop • Voice conversation, optional Owner Voice, screen tools when enabled, keyboard and mouse, file reading and app control. Stop or Esc cancels screen work. Limited offline replies.
+Mobile Bridge • Pair a phone, sync chat, transfer files and share the desktop when connected. Desktop features do not imply an updated phone app.
+Custom Skills • Create, edit, enable or remove reusable SKILL.md instruction folders (with supporting reference files) in Documents\Jasmine Data\skills\custom for both Desktop and Voice modes.
+Other tools • Check availability before using Face Lock, search, weather, World or media tools. Memory search is selective. Verify the date and source before relying on older facts.

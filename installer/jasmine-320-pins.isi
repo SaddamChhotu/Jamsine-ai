@@ -1,0 +1,12 @@
+; Reviewed 3.20.0 test inputs. Do not derive pins from an unverified local build.
+#ifndef JasminePinnedInputs
+#define JasminePinnedInputs
+#define ExeHash "fa06148e98a6e51c07966596fc3785e102f6957575c2afe39d12887473c65f32"
+#define AppHash "3e86b2f3d24a4091e39f0b4ecf375f11ff8b7f06ccc6e656b824629bb6f3ecd3"
+#define MobileHash "f51e6eec43ccfffd9ddb837c8a7a9f99f5bb73b398e0b3050c2312a2c2ef611d"
+#define ArchiveEntries 4662
+#define Approved315Hash "963680b0db54f941a9f6ce007ead499d5b2a03de8b1bb66bbce4694634c39e8d"
+#define PriorDesktopHash "e8d0b1125891e3c07d77d2207ff45b8ecc78cfd0d386d1aa1a2a967cb1b602ed"
+#define EarlierSetupHash "5719c328cd53ff3b1cb64f0c56a7d2707c22c4753aea76a2579e3014d7e10423"
+#define PatchedDesktopHash "eec34e47003af0f324e4386a73c6594f66ae5562948043db61cbafd262828fde"
+#endif

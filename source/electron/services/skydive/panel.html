@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <title>Jasmine • Skydive 2.0</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Jasmine Skydive 2.0 — Real-Time AI Desktop Agent</h1>
+      <p class="muted">🚀 AI Multi-Step Drive (आपका चुना मॉडल · Cross-App) · ✨ Floating Bar (Ctrl+Shift+Space) · 👆 Guide Mode · ⚡ Fast-Path। Esc या माउस हिलाते ही 50ms में रुकता है।</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="versionBadge" class="pill">v3.20.0</span>
+      <button id="floatingBarBtn" class="btn primary" type="button">✨ Floating Bar (Ctrl+Shift+Space)</button>
+      <button id="stopBtn" class="btn danger" type="button">🛑 STOP ALL</button>
+      <button id="fallbackBtn" class="btn secondary" type="button">Classic Summary</button>
+    </div>
+  </header>
+
+  <section id="banner" class="banner" hidden></section>
+
+  <section class="status-bar">
+    <div>
+      <span class="stat-label">Skydive Status</span>
+      <strong id="phaseBadge" class="stat-value">Idle</strong>
+    </div>
+    <div class="status-info">
+      <div id="stepText" class="meta">कोई सक्रिय कंप्यूटर कार्य नहीं।</div>
+      <div id="activeModelText" class="meta">Active Brain: आपका चुना हुआ Jasmine मॉडल</div>
+    </div>
+  </section>
+
+  <!-- HERO: Skydive 2.0 Real AI Multi-Step Drive -->
+  <section class="card drive-card">
+    <div class="card-head">
+      <h2>🚀 1. Skydive 2.0 AI Drive — कोई भी Multi-Step PC काम कराएँ</h2>
+      <span id="driveModelBadge" class="badge ok">Selected Model</span>
+    </div>
+    <p class="muted small">कोई भी असली काम लिखें — AI लाइव स्क्रीन देखकर खुद Chrome, Excel, Word, Explorer, Notepad में मल्टी-स्टेप काम करेगी। काम चलते हुए नया निर्देश लिखकर सीधे <strong>Steer</strong> कर सकते हैं।</p>
+
+    <div class="fast-row">
+      <input id="driveTaskInput" type="text" maxlength="1200" placeholder="उदाहरण: Chrome खोलो, Flipkart पर 50000 के नीचे 4-स्टार लैपटॉप खोजो · या Notepad में आज के 5 काम लिखो" />
+      <button id="startDriveBtn" class="btn primary" type="button">🚀 AI Drive चलाएँ</button>
+      <button id="pauseDriveBtn" class="btn secondary" type="button" hidden>⏸ Pause</button>
+    </div>
+
+    <div id="driveConfirmBox" class="confirm-banner" hidden>
+      <div id="driveConfirmText" class="confirm-text"></div>
+      <div class="actions-inline">
+        <button id="approveDriveBtn" class="btn primary" type="button">✅ Approve Once</button>
+        <button id="rejectDriveBtn" class="btn secondary" type="button">❌ Reject / Skip</button>
+      </div>
+    </div>
+
+    <div class="drive-settings-grid">
+      <label class="field compact">
+        <span>AI मॉडल स्रोत (आज चुना मॉडल · भविष्य में 100% Local बिना API)</span>
+        <select id="providerSelect">
+          <option value="selected">मेरा चुना हुआ Jasmine मॉडल (Gemini API)</option>
+          <option value="local">100% Local Vision Model (Ollama / LM Studio · ₹0 API)</option>
+        </select>
+      </label>
+      <label class="field compact">
+        <span>सुरक्षा गेट (Confirmation Mode)</span>
+        <select id="safetyModeSelect">
+          <option value="smart_gate">Smart Gate — सामान्य क्लिक सीधे; सिर्फ़ पेमेंट/डिलीट/सेंड/पासवर्ड पर पॉज़</option>
+          <option value="full_auto">Full Auto — बिना पॉपअप (Esc / माउस से रोकें)</option>
+          <option value="strict">Strict — हर कदम पर पुष्टि</option>
+        </select>
+      </label>
+      <div id="localFields" class="local-fields" hidden>
+        <label class="field compact">
+          <span>Local OpenAI-Compatible URL</span>
+          <input id="localUrlInput" type="text" maxlength="160" placeholder="http://127.0.0.1:11434/v1" />
+        </label>
+        <label class="field compact">
+          <span>Local Vision Model Name</span>
+          <input id="localModelInput" type="text" maxlength="120" placeholder="qwen2.5vl:7b" />
+        </label>
+      </div>
+      <div class="save-col">
+        <button id="saveDriveConfigBtn" class="btn secondary" type="button">💾 Save Model &amp; Gate</button>
+      </div>
+    </div>
+
+    <div id="driveLogBox" class="dry-run-box" hidden>
+      <div class="entry-head">
+        <strong>लाइव Skydive Drive स्टेप्स</strong>
+        <span id="driveStepCount" class="badge ok">0/25</span>
+      </div>
+      <ol id="driveStepList" class="step-list"></ol>
+    </div>
+  </section>
+
+  <!-- Quick Fast-Path & Dry-Run Booster -->
+  <section class="card fast-card">
+    <div class="card-head">
+      <h2>⚡ 2. Quick Fast-Path (&lt;50ms) &amp; 🧪 Dry-Run Preview</h2>
+      <span class="badge ok">Instant App / Any Website Booster</span>
+    </div>
+    <div class="fast-row">
+      <input id="fastCommandInput" type="text" maxlength="400" placeholder="उदाहरण: YouTube kholo · drfone.wondershare.net · Google par Delhi weather" />
+      <button id="dryRunBtn" class="btn secondary" type="button">🧪 Dry-Run (0 Click)</button>
+      <button id="fastRunBtn" class="btn primary" type="button">⚡ Fast-Path Open</button>
+    </div>
+    <div id="quickChips" class="chip-row">
+      <button class="chip" type="button" data-cmd="Calculator">Calculator</button>
+      <button class="chip" type="button" data-cmd="Notepad">Notepad</button>
+      <button class="chip" type="button" data-cmd="Chrome">Chrome</button>
+      <button class="chip" type="button" data-cmd="Edge">Edge</button>
+      <button class="chip" type="button" data-cmd="Settings">Settings</button>
+      <button class="chip" type="button" data-cmd="YouTube">YouTube</button>
+      <button class="chip" type="button" data-cmd="Google">Google</button>
+      <button class="chip" type="button" data-cmd="WhatsApp Web">WhatsApp Web</button>
+    </div>
+    <div id="dryRunBox" class="dry-run-box" hidden>
+      <div class="entry-head">
+        <strong id="dryRunRoute" class="entry-title"></strong>
+        <span id="dryRunSpeed" class="badge ok"></span>
+      </div>
+      <div id="dryRunTarget" class="meta"></div>
+      <ol id="dryRunSteps" class="step-list"></ol>
+    </div>
+  </section>
+
+  <main class="columns">
+    <section class="card">
+      <h2>👆 3. Guide Mode (No Click) → ✅ Confirm 1-Click</h2>
+      <p class="muted small">किसी बटन पर केवल इशारा करें (बिना क्लिक) या ताज़ा पुष्टि पर 1-क्लिक चलाएँ।</p>
+      <label class="field">
+        <span>ऐप चुनें (या सटीक विंडो शीर्षक)</span>
+        <select id="appSelect"></select>
+      </label>
+      <label class="field">
+        <span>कस्टम विंडो शीर्षक (वैकल्पिक)</span>
+        <input id="customAppInput" type="text" maxlength="160" placeholder="उदाहरण: Calculator या Untitled - Notepad" />
+      </label>
+      <label class="field">
+        <span>बटन / कंट्रोल का सटीक नाम</span>
+        <input id="controlInput" type="text" maxlength="160" placeholder="उदाहरण: Seven, Save, Refresh, File" />
+      </label>
+      <label class="field">
+        <span>इशारे का स्टाइल</span>
+        <select id="styleSelect">
+          <option value="smart">Smart (तीर + घेरा + टैग)</option>
+          <option value="pointer">Pointer (केवल तीर)</option>
+          <option value="outline">Outline (तीर + घेरा)</option>
+          <option value="note">Note (तीर + घेरा + लेबल)</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button id="showGuideBtn" class="btn primary" type="button">👆 Screen Par Dikhao</button>
+        <button id="confirmClickBtn" class="btn warn" type="button">✅ Confirm 1-Click</button>
+      </div>
+      <p id="lastGuideInfo" class="muted small hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>📋 4. Skydive 2.0 फीचर स्टेटस</h2>
+      <div id="checklist" class="item-list"></div>
+    </section>
+  </main>
+
+  <script src="panel.js"></script>
+</body>
+</html>

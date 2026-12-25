@@ -1,0 +1,584 @@
+{
+  "document_type": "planning_backlog_only",
+  "baseline": "3.2.0",
+  "versions_are_proposals": true,
+  "notice_hi": "यह भविष्य के काम की सूची है। इसे इंस्टॉल किए टूल्स, अनुमतियों या चलने वाले कोड की सूची की तरह इस्तेमाल न करें।",
+  "releases": [
+    {
+      "version": "3.3.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 53,
+          "name": "Live Capability Registry"
+        },
+        {
+          "id": 13,
+          "name": "Feature Manager"
+        }
+      ],
+      "title_hi": "Jasmine अपनी क्षमताएँ बताए",
+      "deliverable_hi": "हर टूल का नाम, वर्ज़न, डिवाइस, स्थिति और बाधा दिखाएँ। उपलब्ध स्विच को इसी सूची से नियंत्रित करें।",
+      "acceptance_hi": "टूल बंद करते ही डेस्कटॉप और वॉइस उसे बंद बताएं। फ़ोन पर केवल फ़ोन के अधिकार दिखें।",
+      "starting_point": "feature-inventory.js, main.js, mobile-bridge.js, config.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.4.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 6,
+          "name": "Permission Manager"
+        },
+        {
+          "id": 5,
+          "name": "Privacy Shield"
+        }
+      ],
+      "title_hi": "आप तय करें क्या साझा हो",
+      "deliverable_hi": "पढ़ने, सहेजने, ऑनलाइन भेजने और इंस्टॉल करने की अलग अनुमति रखें। भेजने से पहले सामग्री दिखाएँ।",
+      "acceptance_hi": "प्रोजेक्ट बदलने या लॉक लगने पर पुरानी मंज़ूरी रद्द हो। निजी नमूना बाहर न जाए।",
+      "starting_point": "health/system.js, studio/controller.js, memory/secrets.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.5.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 20,
+          "name": "Emergency Stop"
+        },
+        {
+          "id": 16,
+          "name": "Action History"
+        }
+      ],
+      "title_hi": "काम रोकें और हिसाब देखें",
+      "deliverable_hi": "Stop से सभी समर्थित चालू काम और कतार रोकें। किस काम का कौन सा भाग पूरा हुआ, उसका छोटा स्थानीय रिकॉर्ड रखें।",
+      "acceptance_hi": "Stop के बाद अगला कदम न चले। पहले ही भेजा जा चुका काम साफ़ दिखे।",
+      "starting_point": "computer-manager.js, voice-beta-manager.js, work.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.6.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 51,
+          "name": "Preview Mode"
+        },
+        {
+          "id": 17,
+          "name": "Universal Undo"
+        }
+      ],
+      "title_hi": "पहले देखें, फिर बदलें",
+      "deliverable_hi": "बदलने वाली फाइलें, गंतव्य और असर दिखाएँ। जिन कामों को पलटा जा सकता है उनके लिए ही Undo दें।",
+      "acceptance_hi": "बाद में किया गया आपका एडिट सुरक्षित रहे। जो वापस नहीं हो सकता उसकी चेतावनी पहले मिले।",
+      "starting_point": "studio/workshop.js, studio/ui.js, documents/controller.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.7.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 18,
+          "name": "Sandbox / Test Mode"
+        },
+        {
+          "id": 10,
+          "name": "Automatic Testing"
+        }
+      ],
+      "title_hi": "अलग माहौल में टेस्ट करें",
+      "deliverable_hi": "नए टूल को नकली डेटा, समय सीमा और तय टेस्ट दें। असली प्रोफ़ाइल, API keys और नेटवर्क से अलग रखें।",
+      "acceptance_hi": "अनुपलब्ध sandbox या अधूरा ज़रूरी टेस्ट इंस्टॉल रोक दे। कोई निजी फाइल न बदले।",
+      "starting_point": "studio/rules.js, studio/workshop.js, tests/ + new isolated runner",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.8.0",
+      "phase": "नियंत्रण और अनुमति",
+      "features": [
+        {
+          "id": 19,
+          "name": "Update Manager"
+        }
+      ],
+      "title_hi": "हर अपडेट पहचानें",
+      "deliverable_hi": "रिलीज़ में बदली सुविधाएँ, पिछला वर्ज़न, टेस्ट और वापसी का रास्ता दिखाएँ। टेस्ट और इंस्टॉल्ड कॉपी अलग रखें।",
+      "acceptance_hi": "गलत पैकेज या अधूरी जाँच पर इंस्टॉल न हो। अपडेट के बाद असली वर्ज़न फिर पढ़ें।",
+      "starting_point": "local-updater.js, incremental-update.js, main.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.9.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 42,
+          "name": "Tool Manager"
+        },
+        {
+          "id": 50,
+          "name": "Personal Plugin Store"
+        }
+      ],
+      "title_hi": "अपने टूल एक जगह रखें",
+      "deliverable_hi": "लोकल संग्रह में नाम, उदाहरण, वर्ज़न और ज़रूरी अधिकार दिखाएँ। Plugin Manager से जोड़ें, बंद करें या हटाएँ।",
+      "acceptance_hi": "नाम टकराने पर पुराना टूल न बदले। बंद टूल आवाज़, चैट या किसी रूटीन से न चले।",
+      "starting_point": "skills/library.js, main/ipc/skills-handlers.js + new plugin registry",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.10.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 27,
+          "name": "Skill Builder"
+        },
+        {
+          "id": 48,
+          "name": "Smart Tool Selection"
+        }
+      ],
+      "title_hi": "मौजूदा टूल का दोबारा उपयोग",
+      "deliverable_hi": "पहले तैयार टूल खोजें। कई मौजूदा कमांड मिलाकर काम हो सकता है तो एक स्किल बनाकर उसका उदाहरण दिखाएँ।",
+      "acceptance_hi": "एक ही काम के अलग हिंदी और Hinglish नाम डुप्लीकेट प्लगइन न बनाएँ।",
+      "starting_point": "skills/library.js, voice-beta-manager.js, config.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.11.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 14,
+          "name": "API Cost Manager"
+        },
+        {
+          "id": 21,
+          "name": "Smart Model Router"
+        }
+      ],
+      "title_hi": "खर्च और मॉडल चुनें",
+      "deliverable_hi": "Gemini के इस्तेमाल, अनुमानित खर्च और बची सीमा को दिखाएँ। तय काम पहले स्थानीय कोड से कराएँ।",
+      "acceptance_hi": "सीमा पूरी होने पर नया पेड काम रुके। बिना अनुमति किसी दूसरे प्रदाता को डेटा न भेजें।",
+      "starting_point": "gemini-models.js, gemini_relay.py, studio/controller.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.12.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 43,
+          "name": "AI Tool Builder"
+        }
+      ],
+      "title_hi": "बोलकर पहला नया टूल बनवाएँ",
+      "deliverable_hi": "Jasmine तय टेम्पलेट से कोड और टेस्ट बनाए। अलग जगह डेमो दिखाए और आपकी मंज़ूरी पर उसी पैकेज को जोड़े।",
+      "acceptance_hi": "नमूना फोटो पर सही परिणाम मिले। मंज़ूरी के बिना इंस्टॉल न हो। अगली कॉल में नया टूल मिले।",
+      "starting_point": "studio/controller.js, studio/workshop.js + new plugin builder",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.13.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 47,
+          "name": "Tool Dependency Manager"
+        },
+        {
+          "id": 49,
+          "name": "Tool Health Monitor"
+        }
+      ],
+      "title_hi": "टूल की ज़रूरतें और सेहत",
+      "deliverable_hi": "हर प्लगइन का अपना सीमित वातावरण हो। ज़रूरी लाइब्रेरी और उनके वर्ज़न पहले दिखाएँ। खराब प्लगइन अलग रोकें।",
+      "acceptance_hi": "एक लाइब्रेरी गायब होने पर सिर्फ़ वह प्लगइन रुके। वॉइस और दूसरे टूल चलते रहें।",
+      "starting_point": "New plugin manager and isolated runner, health/doctor.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.14.0",
+      "phase": "बोलकर टूल बनवाना",
+      "features": [
+        {
+          "id": 52,
+          "name": "Tool Update Assistant"
+        },
+        {
+          "id": 11,
+          "name": "Smart Rollback"
+        }
+      ],
+      "title_hi": "प्लगइन अपडेट और वापसी",
+      "deliverable_hi": "पुराने और नए टूल का अंतर, अतिरिक्त अधिकार और टेस्ट दिखाएँ। पुराना सफल वर्ज़न बचाकर रखें।",
+      "acceptance_hi": "अपडेट विफल होने पर पुराना टूल काम करे। वापस लेते समय आपकी आउटपुट फाइलें न बदलें।",
+      "starting_point": "New plugin manager, studio/workshop.js, backup/personal-backup.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.15.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 41,
+          "name": "Advanced Computer Use"
+        }
+      ],
+      "title_hi": "कंप्यूटर पर कई कदम पूरे करना",
+      "deliverable_hi": "Jasmine सही विंडो और चुनी फाइल देखकर अगला कदम ले। हर काम के बाद स्क्रीन या आउटपुट से नतीजा जाँचे।",
+      "acceptance_hi": "विंडो बदलने, आपके माउस सँभालने या Esc दबाने पर रुक जाए। अधूरा काम पूरा न बताए।",
+      "starting_point": "computer-manager.js, computer-overlay.js, screen.py, hands.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.16.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 24,
+          "name": "Smart Task Planner"
+        },
+        {
+          "id": 25,
+          "name": "Answer Verification"
+        }
+      ],
+      "title_hi": "काम बाँटना और नतीजा जाँचना",
+      "deliverable_hi": "बड़े निर्देश को छोटे कामों में दिखाएँ। हर चरण का परिणाम फाइल, सूची या विश्वसनीय स्रोत से मिलाएँ।",
+      "acceptance_hi": "दस में से नौ फाइलें बनी हों तो “9 पूरी, 1 बाकी” कहे। अनिश्चित तथ्य को पुष्टि न माने।",
+      "starting_point": "work.py, agent_service.py, computer-manager.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.17.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 15,
+          "name": "Task Recovery"
+        },
+        {
+          "id": 45,
+          "name": "Visual Workflow Builder"
+        }
+      ],
+      "title_hi": "वर्कफ़्लो सहेजें और फिर शुरू करें",
+      "deliverable_hi": "दोहराए जाने वाले चरण जोड़कर रखें। बीच में ऐप बंद हो तो आखिरी सफल कदम से आगे बढ़ने का विकल्प दें।",
+      "acceptance_hi": "दोबारा शुरू करने पर पुरानी फाइल, संदेश या दूसरी कार्रवाई अनजाने में न दोहराई जाए।",
+      "starting_point": "work.py, organization.js + new workflow state",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.18.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 46,
+          "name": "Automation Recorder"
+        }
+      ],
+      "title_hi": "करके सिखाएँ",
+      "deliverable_hi": "रिकॉर्डिंग आप शुरू और बंद करें। सिर्फ़ चुने ऐप के स्वीकृत कदम सहेजें। दोहराने से पहले सूची दिखाएँ।",
+      "acceptance_hi": "पासवर्ड या निजी विंडो पर रिकॉर्डिंग रुके। बदली स्क्रीन पर पुराना क्लिक न दोहराए।",
+      "starting_point": "computer-manager.js, frame-guard.js, screen.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.19.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 54,
+          "name": "Local AI Mode"
+        }
+      ],
+      "title_hi": "अपने PC पर मॉडल चलाएँ",
+      "deliverable_hi": "हार्डवेयर के अनुसार स्थानीय मॉडल चुनें। निजी टेक्स्ट, सरल योजना और समर्थित टूल बनाना बिना क्लाउड के जाँचें।",
+      "acceptance_hi": "इंटरनेट बंद रखकर एक स्थानीय काम और टूल का ड्राफ्ट बनाकर देखें। मॉडल न चले तो साफ़ वजह बताए।",
+      "starting_point": "gemini-models.js, voice-beta-manager.js + new local provider adapter",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.20.0",
+      "phase": "कंप्यूटर और ऑफलाइन काम",
+      "features": [
+        {
+          "id": 33,
+          "name": "Offline Voice Commands"
+        },
+        {
+          "id": 29,
+          "name": "Personal Voice Dictionary"
+        }
+      ],
+      "title_hi": "ऑफलाइन कमांड और अपने शब्द",
+      "deliverable_hi": "चुनी हिंदी कमांड और नामों की निजी शब्दावली रखें। ऑफलाइन आवाज़ पहचानने और बोलने की क्षमता अलग जाँचें।",
+      "acceptance_hi": "नेट बंद हो तो समर्थित कमांड चले। आवाज़ की सुविधा न मिले तो टेक्स्ट का विकल्प दें।",
+      "starting_point": "ears.py, config.py, health/offline-panel.js + local speech adapter",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.21.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 30,
+          "name": "Smart Interruption"
+        },
+        {
+          "id": 34,
+          "name": "Voice Response Control"
+        }
+      ],
+      "title_hi": "बीच में बोलें और जवाब छोटा करें",
+      "deliverable_hi": "“रुको”, “धीरे बोलो” और “छोटा जवाब” जैसी पसंद लागू करें। बोलना रोकने और पूरा काम रद्द करने का अंतर रखें।",
+      "acceptance_hi": "नया निर्देश आते ही पुराना ऑडियो रुक जाए। केवल आवाज़ रोकने से काम दोबारा शुरू न हो।",
+      "starting_point": "delivery.py, turns.py, tts_gemini.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.22.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 9,
+          "name": "Voice Diagnostics"
+        },
+        {
+          "id": 31,
+          "name": "Noise Management"
+        }
+      ],
+      "title_hi": "आवाज़ की देरी और शोर समझें",
+      "deliverable_hi": "कॉल शुरू होने, लिखे शब्द मिलने, मॉडल के जवाब और आवाज़ बजने का समय अलग दिखाएँ। शोर कम करने का विकल्प दें।",
+      "acceptance_hi": "शांत और शोर वाले नमूनों में गलत पहचान और देरी की तुलना हो। मूल ऑडियो सेव न हो।",
+      "starting_point": "pipeline.py, ears.py, tts_gemini.py, health/metrics.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.23.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 32,
+          "name": "Conversation Continuity"
+        },
+        {
+          "id": 40,
+          "name": "Multi-Device Continuity"
+        }
+      ],
+      "title_hi": "फ़ोन और PC पर सही संदर्भ",
+      "deliverable_hi": "चुनी चैट और प्रोजेक्ट की अधूरी बातचीत दूसरे डिवाइस पर जारी रखें। डिवाइस के अधिकार फिर जाँचें।",
+      "acceptance_hi": "पुराने प्रोजेक्ट का जवाब नई चैट में न आए। फ़ोन बंद होने पर अधूरा काम स्पष्ट दिखे।",
+      "starting_point": "mobile-bridge.js, flow-main.js, agent_service.py",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.24.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 1,
+          "name": "Self Diagnosis"
+        },
+        {
+          "id": 2,
+          "name": "Error Analyzer"
+        }
+      ],
+      "title_hi": "समस्या की सरल हिंदी रिपोर्ट",
+      "deliverable_hi": "1, 3 और 7 दिन की घटनाओं में कारण, संभावित वजह और अगली जाँच अलग दिखाएँ। समय स्थानीय तारीख से गिनें।",
+      "acceptance_hi": "गायब दिन को शून्य न बताए। UTC की आधी रात और भारत में तारीख बदलने की जाँच पास हो।",
+      "starting_point": "health/doctor.js, studio/watch.js, recovery/control.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.25.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 7,
+          "name": "System Health Monitor"
+        },
+        {
+          "id": 8,
+          "name": "Memory Health"
+        }
+      ],
+      "title_hi": "सिस्टम और मेमोरी की सेहत",
+      "deliverable_hi": "ऐप के CPU, RAM, कतार, बैकअप और मेमोरी की स्थिति दिखाएँ। निजी बातें पढ़े बिना आँकड़े दें।",
+      "acceptance_hi": "रिपोर्ट खोलने पर मेमोरी में बदलाव न हो। रुकी सेवा और खराब सेवा अलग दिखें।",
+      "starting_point": "health/system.js, health/metrics.js, memory/service.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.26.0",
+      "phase": "वॉइस और भरोसेमंद रखरखाव",
+      "features": [
+        {
+          "id": 3,
+          "name": "AI Code Review"
+        },
+        {
+          "id": 4,
+          "name": "Bug Fix Assistant"
+        }
+      ],
+      "title_hi": "ज्ञात बग का सुधार सुझाएँ",
+      "deliverable_hi": "चुने बदलाव की समीक्षा, दोहराने वाला टेस्ट और छोटा सुधार तैयार करें। बड़े बदलाव अलग प्रोजेक्ट कॉपी में रखें।",
+      "acceptance_hi": "सिर्फ़ समीक्षा से फाइल न बदले। असफल टेस्ट पर सेव बंद रहे। मुख्य ऐप अपने आप अपडेट न हो।",
+      "starting_point": "studio/rules.js, studio/workshop.js, studio/controller.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.27.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 12,
+          "name": "Self Improvement"
+        },
+        {
+          "id": 23,
+          "name": "Mistake Learning"
+        }
+      ],
+      "title_hi": "सुधार आपकी पसंद से हों",
+      "deliverable_hi": "फ़ीडबैक के बाद पूछें कि अगली बार क्या याद रखना है। बार-बार गलती पर छोटा सुझाव दें।",
+      "acceptance_hi": "मना करने पर नई पसंद न बने। भूलने के बाद पुरानी गलती से जुड़ी निजी सामग्री वापस न आए।",
+      "starting_point": "studio/routine.js, memory/selective.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.28.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 22,
+          "name": "Long-Term Project Memory"
+        },
+        {
+          "id": 28,
+          "name": "Context Manager"
+        }
+      ],
+      "title_hi": "प्रोजेक्ट की याद अलग रखें",
+      "deliverable_hi": "हर प्रोजेक्ट के फैसले, अधूरे काम और चुने दस्तावेज़ का छोटा सार रखें। जवाब में सिर्फ़ ज़रूरी संदर्भ लें।",
+      "acceptance_hi": "दो प्रोजेक्ट में एक जैसे नाम होने पर भी फाइल, निर्देश और मेमोरी सही प्रोजेक्ट के रहें।",
+      "starting_point": "organization.js, memory/context.js, memory/search.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.29.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 26,
+          "name": "Personal Knowledge Base"
+        },
+        {
+          "id": 38,
+          "name": "OCR Intelligence"
+        }
+      ],
+      "title_hi": "दस्तावेज़ और स्कैन पढ़ें",
+      "deliverable_hi": "आपके चुने PDF और फोटो का टेक्स्ट पहचानें। जवाब में फाइल, पेज और पढ़ने में आई दिक्कत बताएँ।",
+      "acceptance_hi": "किसी पेज का टेक्स्ट साफ़ न हो तो उसे छूटा हुआ बताए। हटाई फाइल का पुराना उत्तर न लौटे।",
+      "starting_point": "documents/engine.js, file-memory/service.js + OCR adapter",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.30.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 35,
+          "name": "Daily Briefing"
+        },
+        {
+          "id": 36,
+          "name": "Workflow Automation"
+        }
+      ],
+      "title_hi": "दैनिक सारांश और रूटीन",
+      "deliverable_hi": "चुने समय पर स्थानीय नोट्स, रिमाइंडर और अधूरे काम दिखाएँ। सिर्फ़ मंज़ूर रूटीन निर्धारित समय पर चलें।",
+      "acceptance_hi": "एक ही रिमाइंडर दो बार न बजे। रूटीन बंद करने पर अगला रन रुक जाए। बाहर भेजने से पहले पुष्टि लें।",
+      "starting_point": "reminder-service.js, notes-tasks-store.js, studio/routine.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.31.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 37,
+          "name": "Smart File Organizer"
+        },
+        {
+          "id": 39,
+          "name": "Screen Context Memory"
+        }
+      ],
+      "title_hi": "फाइलें व्यवस्थित करें और काम याद रखें",
+      "deliverable_hi": "चुने फोल्डर की प्रस्तावित सूची और खुले काम का छोटा सार दिखाएँ। स्क्रीन का संदर्भ केवल आपकी पसंद से रखें।",
+      "acceptance_hi": "गलत फोल्डर पर बदलाव न हो। निजी स्क्रीन कैप्चर न हो। नाम टकराने पर दोनों फाइलें बचें।",
+      "starting_point": "frame-guard.js, awareness-manager.js, documents/controller.js",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    },
+    {
+      "version": "3.32.0",
+      "phase": "निजी काम और छोटे ऐप",
+      "features": [
+        {
+          "id": 44,
+          "name": "AI App Builder"
+        }
+      ],
+      "title_hi": "छोटा स्वतंत्र ऐप बनवाएँ",
+      "deliverable_hi": "सफल प्लगइन को सीमित, अलग ऐप में बदलने का विकल्प दें। पहले स्थानीय डेमो, फिर टेस्ट और पैकेज बनाएँ।",
+      "acceptance_hi": "टेस्ट मशीन पर पैकेज चले। उसमें Jasmine की keys या प्रोफ़ाइल न हों। सार्वजनिक वितरण अलग निर्णय रहे।",
+      "starting_point": "New app template and packaging service, Studio",
+      "delivery_status": "planned",
+      "runtime_status": "unknown"
+    }
+  ]
+}

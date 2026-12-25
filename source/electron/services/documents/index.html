@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="hi">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self'">
+<title>Jasmine • Document Tools</title>
+<link rel="stylesheet" href="style.css">
+<header><strong>Jasmine <span>/</span> Document Tools</strong><small>ऑफ़लाइन • मूल फ़ाइल सुरक्षित रहेगी</small>
+<button id="clear">साफ़ करें</button><button id="pick" class="accent">＋ स्कैन खोलें</button>
+<input hidden type="file" id="file" aria-label="फ़ाइल चुनें" accept=".jpg,.jpeg,.png,.webp,.pdf"></header>
+<main>
+<section>
+<nav><button id="prev" aria-label="पिछला पेज">‹</button><span id="page">पेज 1 / 1</span><button id="next" aria-label="अगला पेज">›</button>
+<button id="rotate">↻ 90°</button><button id="all">पूरा पेज</button><button id="zoomOut" aria-label="छोटा करें">−</button><button id="zoomIn" aria-label="बड़ा करें">＋</button></nav>
+<div id="stage" tabindex="0" role="region" aria-label="स्कैन का प्रीव्यू"><div id="empty"><b>स्कैन से फोटो या हस्ताक्षर काटें</b><p>फ़ाइल यहाँ छोड़ें या “स्कैन खोलें” चुनें</p><small>JPG · PNG · WebP · PDF &nbsp; / &nbsp; 30 MB तक</small></div>
+<canvas hidden id="view"></canvas></div>
+<footer id="info">एक बार में एक पेज या एक चयन सेव करें।</footer>
+</section>
+<aside>
+<h3>01 &nbsp; क्रॉप</h3>
+<button id="detect" class="accent">फोटो खोजें और क्रॉप करें</button>
+<p>Jasmine Voice में बोलें “फोटो क्रॉप करो”, “50 KB करो” या “प्रीव्यू बनाओ”।</p>
+<p>बॉक्स का बीच पकड़कर खिसकाएँ या कोना खींचें। अंदर नया चयन बनाने के लिए Shift दबाकर खींचें।</p>
+<div class="row"><button id="photo">फोटो 35 × 45 mm</button><button id="sign">साइन 3 : 1</button></div>
+<h3>02 &nbsp; आउटपुट साइज़</h3>
+<div class="row"><label>चौड़ाई<input type="number" id="w" min="1" placeholder="ऑटो"></label><label>ऊँचाई<input type="number" id="h" min="1" placeholder="ऑटो"></label>
+<label>इकाई<select id="unit"><option>px</option><option>mm</option><option>cm</option></select></label></div>
+<div class="row"><label>DPI<input type="number" id="dpi" value="300"></label><label>फ़ॉर्मेट<select id="format"><option>JPG</option><option>PNG</option><option>PDF</option></select></label>
+<label>अधिकतम KB<input type="number" id="kb" placeholder="कोई सीमा नहीं" min="1"></label></div>
+<p>दोनों माप देने पर बॉक्स उसी अनुपात में कटेगा। खाली माप अपने आप तय होंगे। 1 KB = 1,000 बाइट।</p>
+<button id="prepare">प्रीव्यू बनाएं</button>
+<div id="result"><img hidden id="preview" alt="तैयार कॉपी"><output id="status" aria-live="polite">पहले स्कैन खोलें।</output></div>
+<button id="save" disabled class="accent">नई कॉपी सेव करें</button>
+</aside>
+</main>
+<script src="engine.js"></script><script src="portrait.js"></script><script src="ui.js"></script>
+</html>

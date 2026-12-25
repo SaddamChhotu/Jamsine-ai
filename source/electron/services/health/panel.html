@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Jasmine · System Health</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1219;color:#e8f1f5;font:14px "Segoe UI",sans-serif;margin:28px}
+header{display:flex;align-items:center;justify-content:space-between}h1{font-size:25px;font-weight:600;margin:4px 0}h2{color:#73dfc9;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;margin:24px 0 10px}
+#time,footer,small{color:#a1b6c2}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(198px,1fr));gap:9px}
+article{background:#121f2a;border:1px solid #213444;border-radius:10px;padding:13px 15px;min-height:71px}
+strong{font-weight:600;margin-top:5px;display:block;font-size:16px;overflow-wrap:anywhere}
+.bad{color:#ffbb83}.ok{color:#77e4ba}footer{margin-top:24px;font-size:13px;line-height:1.55}p{margin:7px 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,button{font:inherit;border:1px solid #375062;background:#0b1219;color:inherit;border-radius:7px;padding:8px 12px}
+input{flex:1;min-width:190px}button{cursor:pointer;color:#73dfc9}button:hover,button:focus-visible{background:#203342}
+#ask{background:#73dfc9;color:#0b1219;font-weight:600}#result{overflow-wrap:anywhere}
+
+/* Interface 2E · compact windows and keyboard navigation */
+:root {color-scheme:dark;--bg:#0b121c;--surface:#121f2d;--muted:#aec1d3;--accent:#6be5d2}
+body {overflow-wrap:anywhere;scroll-padding-block:12px}
+:where(button, input, textarea, select, summary, a) {scroll-margin:10px}
+button {min-height:34px;max-width:100%;touch-action:manipulation}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+summary:focus-visible, a:focus-visible {outline:2px solid #7de7dc;outline-offset:2px}
+input::placeholder,textarea::placeholder {color:#9aafc5;opacity:1}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+header,.tools {flex-wrap:wrap;gap:10px}
+.tools input {min-width:0;flex:1 1 210px}
+.tools button {min-height:36px}
+@media(max-width:600px){body{margin:16px}h1{font-size:22px}.tools input{flex-basis:100%}}
+</style></head><body>
+<header><h1>System health</h1><span id="time">Waiting for samples</span></header>
+<h2>Connections &amp; voice</h2><section id="services"></section>
+<h2>Performance</h2><section id="resources"></section>
+<h2>Data protection</h2><section id="protection"></section>
+<h2>Offline assistant</h2>
+<article>
+<small>Try “time”, “date” or “12 + 5”. Stays on this device and out of chat history.</small>
+<div class="tools">
+<input id="request" aria-label="Offline question" autocomplete="off" maxlength="120" spellcheck="false" placeholder="Ask locally">
+<button id="ask">Ask</button><button id="listen" disabled>Listen</button><button id="clear">Clear</button>
+</div>
+<p id="result" role="status" lang="hi"></p><small id="voice-note" role="status"></small>
+</article>
+<h2>Recent events</h2><div id="events"></div>
+<footer>CPU and RAM cover Electron processes. Voice latency comes from recent Voice Beta turns. A listed microphone or running tunnel does not confirm an end-to-end connection.<br>Use the Jasmine tray menu for encrypted backups and recovery copies.</footer>
+<script src="../../../dist/quick-replies.js"></script>
+<script src="../../../dist/local-recovery.js"></script>
+<script src="./offline-panel.js"></script>
+</body></html>

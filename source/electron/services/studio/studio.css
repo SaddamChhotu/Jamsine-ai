@@ -1,0 +1,17 @@
+*{box-sizing:border-box}body{margin:0 auto;max-width:1040px;padding:26px 32px 44px;background:#0a121a;color:#ecf4ff;font:15px/1.5 "Segoe UI",sans-serif}header,.row,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:18px}h1,h2{font-weight:600;letter-spacing:-.03em;margin:0 0 10px}h1{font-size:34px;margin:0}h2{font-size:22px}small{font-size:11px;letter-spacing:.16em;color:#6bddc0;font-weight:600}p{color:#aec2d1;margin:8px 0 14px;overflow-wrap:anywhere}section{background:#111e2b;border:1px solid #203548;border-radius:14px;padding:22px;margin-top:16px}button,input,select,textarea{font:inherit;color:inherit;background:#0c1721;border:1px solid #365064;padding:9px 13px;border-radius:8px}input,textarea{width:100%;margin:6px 0}textarea{min-height:92px;resize:vertical}select{max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{color:#88efcd;border-color:#68ddbb}button:disabled{opacity:.5;cursor:wait}.primary{background:#72e4c0;color:#072b25;border-color:transparent;font-weight:600}.primary:hover{background:#9af6dc;color:#092b25}input[type=checkbox]{accent-color:#72e4c0;width:17px;height:17px;vertical-align:middle;margin:0 8px 0 0}label{font-weight:500}.row>input,.row>label{flex:1;min-width:145px}#notice{padding:11px 15px;background:#112d32;color:#96eed9;border-radius:9px;position:sticky;top:4px;z-index:2}#notice.error{background:#402621;color:#ffc19e}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto;background:#071018;border-radius:8px;padding:13px;font:13px/1.6 Consolas,monospace}summary,strong{display:block;color:#89dcff;margin-top:12px}.add{color:#8ff0bc}.del{color:#ffb3a5}#mode{margin-bottom:12px}#prepare{margin-top:12px}[hidden]{display:none!important}
+
+/* Interface 2E · compact windows and keyboard navigation */
+:root {color-scheme:dark;--bg:#0b121c;--surface:#121f2d;--muted:#aec1d3;--accent:#6be5d2}
+body {overflow-wrap:anywhere;scroll-padding-block:12px}
+:where(button, input, textarea, select, summary, a) {scroll-margin:10px}
+button {min-height:34px;max-width:100%;touch-action:manipulation}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible,
+summary:focus-visible, a:focus-visible {outline:2px solid #7de7dc;outline-offset:2px}
+input::placeholder,textarea::placeholder {color:#9aafc5;opacity:1}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+
+section,main,.row>*,header>* {min-width:0;max-width:100%}
+#notice,#result,pre {overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:640px){body {padding:16px} section {padding:16px} h1 {font-size:26px} h2 {font-size:19px} nav {gap:7px} .row {gap:8px}}

@@ -1,0 +1,18 @@
+.jplan .jrec {overflow-wrap:anywhere}
+.jrec .jr-status {font-size:15px;font-weight:600;color:#81f2df}
+.jrec .jr-notice:not(:empty){background:#302a1e;color:#ffda96;border-radius:10px;padding:12px}
+.jrec select {font:inherit;width:100%;border:1px solid #39606c;background:#0a131c;color:#eaf7ff;padding:10px;border-radius:10px;margin-top:16px}
+.jrec .jr-options {display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.jrec .jr-list {max-height:32vh;overflow:auto;border-radius:12px;background:#09131a;margin:12px 0}
+.jrec .jr-list div {display:flex;align-items:center;gap:16px;border-bottom:1px solid #1d3844;padding:11px 14px;font-variant-numeric:tabular-nums}
+.jrec .jr-start {color:#b3cbd6}
+.jrec .jr-list b,.jrec .jr-done {color:#72e8df}
+.jrec .jr-next {background:#164452}
+.jrec .jr-card {border:1px solid #28515c;border-radius:12px;margin:8px 0;padding:12px 14px}
+.jrec h3 {margin:16px 0 8px}
+.jrec .jr-card h3 {margin:0}
+.jrec p {margin:12px 0}
+.jrec button:disabled {opacity:.6;cursor:default}
+.jrec .jp-bar {margin:8px 0}
+.jrec strong {margin-right:12px}
+.jrec select:focus-visible {outline:2px solid #72e8df}

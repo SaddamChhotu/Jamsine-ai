@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none';" />
+  <title>Jasmine Permissions &amp; Privacy Shield</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="ps-shell">
+    <header class="ps-header">
+      <div>
+        <div class="ps-badges">
+          <span class="ps-brand">JASMINE AI</span>
+          <span id="ps-version" class="ps-chip">v—</span>
+          <span id="ps-shield-badge" class="ps-chip ps-chip-ok">Shield ON</span>
+        </div>
+        <h1>Permissions &amp; Privacy Shield</h1>
+        <p class="ps-sub">पढ़ने, सहेजने, ऑनलाइन भेजने और इंस्टॉल करने की अलग अनुमति रखें — लॉक या प्रोजेक्ट बदलते ही पुरानी मंज़ूरी स्वतः रद्द होती है।</p>
+      </div>
+      <div class="ps-header-actions">
+        <button id="ps-revoke-all" type="button" class="ps-btn ps-btn-danger">Revoke All Grants</button>
+      </div>
+    </header>
+
+    <div id="ps-banner" class="ps-banner" role="status" aria-live="polite" hidden></div>
+
+    <main tabindex="0" class="ps-main">
+      <!-- 1. 4 Separate Permission Scopes -->
+      <section class="ps-section">
+        <h2>1. चार अलग अनुमतियाँ (Permission Manager #6)</h2>
+        <div class="ps-grid">
+          <article class="ps-card">
+            <div class="ps-card-head"><strong>Read (पढ़ना)</strong><span class="ps-scope-tag">read</span></div>
+            <p class="ps-desc">लोकल फ़ाइलें, फ़ोल्डर व संदर्भ दस्तावेज़ पढ़ना।</p>
+            <select id="pol-read" class="ps-select" aria-label="Read permission policy">
+              <option value="session">Session (प्रोजेक्ट/लॉक बदलने तक)</option>
+              <option value="ask">Ask Every Time (हर बार पूछें)</option>
+            </select>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-card-head"><strong>Save (सहेजना)</strong><span class="ps-scope-tag">save</span></div>
+            <p class="ps-desc">नई कॉपी लिखना, एडिट सेव करना या लोकल बदलाव।</p>
+            <select id="pol-save" class="ps-select" aria-label="Save permission policy">
+              <option value="ask">Ask Every Time (हर बार पूछें)</option>
+              <option value="session">Session (प्रोजेक्ट/लॉक बदलने तक)</option>
+            </select>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-card-head"><strong>Send Online (ऑनलाइन भेजना)</strong><span class="ps-scope-tag">send_online</span></div>
+            <p class="ps-desc">Gemini API या वेब पर सामग्री भेजने से पहले जाँच।</p>
+            <select id="pol-send" class="ps-select" aria-label="Send online permission policy">
+              <option value="preview_if_sensitive">Preview if Sensitive (निजी मिले तो दिखाएँ)</option>
+              <option value="always_preview">Always Preview (भेजने से पहले हमेशा दिखाएँ)</option>
+              <option value="allow_clean">Auto-Redact &amp; Send Clean</option>
+            </select>
+          </article>
+
+          <article class="ps-card">
+            <div class="ps-card-head"><strong>Install (इंस्टॉल करना)</strong><span class="ps-scope-tag">install</span></div>
+            <p class="ps-desc">नया प्लगइन, स्किल पैकेज या ऐप अपडेट लगाना।</p>
+            <select id="pol-install" class="ps-select" aria-label="Install permission policy" disabled>
+              <option value="always_ask">Always Ask Owner (हमेशा स्पष्ट पुष्टि)</option>
+            </select>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Privacy Shield Controls -->
+      <section class="ps-section">
+        <h2>2. Privacy Shield (#5) — निजी डेटा सुरक्षा</h2>
+        <div class="ps-shield-box">
+          <div class="ps-switches">
+            <label class="ps-switch"><input id="sh-enabled" type="checkbox" /> <span>Privacy Shield चालू रखें</span></label>
+            <label class="ps-switch"><input id="sh-secrets" type="checkbox" /> <span>OTP, पासवर्ड, कार्ड व API कुंजी स्वतः छिपाएँ (Auto-Redact)</span></label>
+            <label class="ps-switch"><input id="sh-paths" type="checkbox" /> <span>कंप्यूटर के निजी पथ (<code>C:\Users\…</code>) छिपाएँ</span></label>
+            <label class="ps-switch"><input id="sh-files" type="checkbox" /> <span>संवेदनशील फ़ाइलें (<code>.env</code>, <code>.key</code>, <code>.dpapi</code>) रोकें</span></label>
+            <label class="ps-switch"><input id="sh-strict" type="checkbox" /> <span>Custom Private Marker मिलने पर पूरा ऑनलाइन सेंड रोकें (Strict Block)</span></label>
+          </div>
+          <div id="ps-stats" class="ps-stats">जाँचे गए: 0 · छिपाए गए: 0 · रोके गए: 0</div>
+
+          <div class="ps-markers">
+            <h3>Custom Private Markers (जो शब्द कभी बाहर न जाएँ)</h3>
+            <div class="ps-marker-row">
+              <input id="ps-marker-input" aria-label="नया निजी मार्कर" type="text" class="ps-input" placeholder="कोई निजी शब्द या सैंपल मार्कर जोड़ें (कम से कम 3 अक्षर)..." maxlength="64" />
+              <button id="ps-marker-add" type="button" class="ps-btn ps-btn-primary">Add Marker</button>
+            </div>
+            <div id="ps-marker-list" class="ps-marker-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Offline Pre-Send Preview Inspector -->
+      <section class="ps-section">
+        <h2>3. भेजने से पहले सामग्री जाँचें (Offline Pre-Send Preview)</h2>
+        <div class="ps-preview-box">
+          <textarea id="ps-preview-input" aria-label="गोपनीयता जाँच का नमूना संदेश" class="ps-textarea" rows="3" placeholder="यहाँ कोई नमूना संदेश लिखें (जैसे OTP, पासवर्ड या अपना private marker) — शून्य इंटरनेट कॉल के साथ देखें कि ऑनलाइन क्या जाएगा..."></textarea>
+          <div class="ps-preview-actions">
+            <button id="ps-preview-btn" type="button" class="ps-btn ps-btn-primary">Inspect Before Sending</button>
+            <span id="ps-preview-verdict" class="ps-meta"></span>
+          </div>
+          <pre id="ps-preview-output" class="ps-pre" hidden></pre>
+        </div>
+      </section>
+
+      <!-- 4. Active Session Grants -->
+      <section class="ps-section">
+        <div class="ps-section-head">
+          <h2>4. सक्रिय सत्र अनुमतियाँ (Active Grants)</h2>
+          <span id="ps-grants-count" class="ps-meta">0 सक्रिय</span>
+        </div>
+        <div id="ps-grants-list" class="ps-grants-list"></div>
+      </section>
+    </main>
+
+    <footer class="ps-footer">
+      <span class="ps-meta">प्रोजेक्ट बदलने, FaceLock या साइन-आउट पर सभी सक्रिय मंज़ूरियाँ तुरंत रद्द हो जाती हैं।</span>
+      <button id="ps-disable-ui" type="button" class="ps-link-btn">Switch to Classic Summary Dialog</button>
+    </footer>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

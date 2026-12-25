@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <title>Jasmine • Sandbox &amp; Automatic Testing</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>अलग माहौल में टेस्ट करें — Sandbox &amp; Automatic Testing</h1>
+      <p class="muted">नकली डेटा, समय-सीमा, बंद नेटवर्क और शून्य API key में टेस्ट। अधूरा टेस्ट या बंद सैंडबॉक्स इंस्टॉल रोक देता है।</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="versionBadge" class="pill">v3.7.0</span>
+      <button id="refreshBtn" class="btn secondary" type="button">Refresh</button>
+      <button id="fallbackBtn" class="btn secondary" type="button">Classic Summary</button>
+    </div>
+  </header>
+
+  <section id="banner" role="status" aria-live="polite" class="banner" hidden></section>
+
+  <section class="summary-grid">
+    <div class="stat-card">
+      <span class="stat-label">Sandbox Status</span>
+      <strong id="availStatus" class="stat-value">Checking…</strong>
+      <div id="availDetail" class="muted small"></div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Passed Suites (Install OK)</span>
+      <strong id="passedSuites" class="stat-value">0</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Blocked Suites</span>
+      <strong id="blockedSuites" class="stat-value danger-text">0</strong>
+    </div>
+  </section>
+
+  <section class="card demo-bar">
+    <div>
+      <h2>लाइव सैंडबॉक्स जाँच (Synthetic Demo)</h2>
+      <p class="muted small">कोई निजी फ़ाइल या नेटवर्क नहीं छुआ जाएगा — केवल अस्थायी नकली फ़ोल्डर में चलता है।</p>
+    </div>
+    <div class="demo-actions">
+      <button id="safeDemoBtn" class="btn primary" type="button">✅ Safe Synthetic Tool Test</button>
+      <button id="unsafeDemoBtn" class="btn danger" type="button">🛡️ Blocked Escape Test</button>
+      <button id="clearBtn" class="btn secondary" type="button">Clear Reports</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>हालिया Automatic Testing रिपोर्ट्स</h2>
+    <div id="reportList" class="item-list"></div>
+  </section>
+
+  <script src="panel.js"></script>
+</body>
+</html>

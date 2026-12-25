@@ -1,0 +1,19 @@
+.jplan .jflow {overflow-wrap:anywhere}
+.jflow > .jp-bar {margin-bottom:14px}
+.jflow .jf-alert:not(:empty) {background:#372b1c;color:#ffda99;padding:10px 14px;border-radius:10px;scroll-margin:98px}
+.jflow .jf-row {background:#101f2a;border:1px solid #294653;border-radius:14px;padding:14px;margin:12px 0;scroll-margin-top:96px}
+.jflow .jf-current {border-color:#57d4cd;background:#102e36}
+.jflow .jf-done {border-left:4px solid #70d6b2}
+.jflow .jf-row h3 {margin:5px 0;font-size:16px}
+.jflow .jf-row p {white-space:pre-wrap}
+.jflow .jf-controls {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+.jflow input,.jflow select {width:100%;padding:9px 12px;border:1px solid #35525e;border-radius:9px;background:#081118;color:#eefaff;font:inherit;box-sizing:border-box;scroll-margin:100px}
+.jflow select {width:auto;flex:1;min-width:120px}
+.jflow input:focus-visible,.jflow select:focus-visible {outline:2px solid #71e3df}
+.jflow .jf-controls button {padding:4px 12px}
+.jflow button:disabled {opacity:.42;cursor:default}
+.jflow [aria-busy=true],.jflow[aria-busy=true] button {cursor:progress}
+.jflow button {scroll-margin-top:92px}
+.jflow .jp-bar > div {min-width:0}
+.jflow .jf-stack > .jf-row + .jf-row {position:relative}
+.jflow .jf-stack > .jf-row + .jf-row::before {content:"";position:absolute;left:23px;top:-13px;height:12px;border-left:2px solid #417b85}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Jasmine Remote">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1322"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#57e4dd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="154" fill="none" stroke="url(#glow)" stroke-width="22" opacity="0.9"/>
+  <circle cx="256" cy="256" r="110" fill="none" stroke="#57e4dd" stroke-width="6" opacity="0.35"/>
+  <path d="M278 158v132c0 38-24 64-60 64-24 0-43-11-53-28l24-18c6 11 16 17 29 17 18 0 30-13 30-35V158h30z" fill="#eef6ff"/>
+  <circle cx="334" cy="176" r="18" fill="#57e4dd"/>
+</svg>

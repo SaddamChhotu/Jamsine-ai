@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none';" />
+  <title>Jasmine Action History &amp; Emergency Stop</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="ah-shell">
+    <header class="ah-header">
+      <div>
+        <div class="ah-badges">
+          <span class="ah-brand">JASMINE AI</span>
+          <span id="ah-version" class="ah-chip">v—</span>
+          <span id="ah-active-badge" class="ah-chip">0 सक्रिय · 0 कतार</span>
+        </div>
+        <h1>Emergency Stop &amp; Action History</h1>
+        <p class="ah-sub">एक क्लिक में सभी चालू व कतारबद्ध काम रोकें और हर काम का पूरा, अधूरा या पहले भेजा जा चुका हिस्सा साफ़ देखें।</p>
+      </div>
+      <div class="ah-header-actions">
+        <button id="ah-stop-btn" type="button" class="ah-btn ah-btn-stop">🛑 Emergency Stop All</button>
+        <button id="ah-clear-btn" type="button" class="ah-btn">Clear History</button>
+      </div>
+    </header>
+
+    <div id="ah-banner" class="ah-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="ah-controls">
+      <input id="ah-search" aria-label="एक्शन या स्थिति खोजें" type="search" class="ah-search" placeholder="एक्शन या स्थिति खोजें..." autocomplete="off" />
+      <div class="ah-filters" role="group" aria-label="Status filter">
+        <button type="button" class="ah-filter active" data-filter="all" aria-pressed="true">All <span id="ah-cnt-all">0</span></button>
+        <button type="button" class="ah-filter" data-filter="sent" aria-pressed="false">Already Sent <span id="ah-cnt-sent">0</span></button>
+        <button type="button" class="ah-filter" data-filter="stopped" aria-pressed="false">Stopped / Partial <span id="ah-cnt-stopped">0</span></button>
+        <button type="button" class="ah-filter" data-filter="blocked" aria-pressed="false">Blocked / Failed <span id="ah-cnt-blocked">0</span></button>
+      </div>
+    </section>
+
+    <main tabindex="0" class="ah-main">
+      <div id="ah-list" class="ah-list"></div>
+    </main>
+
+    <footer class="ah-footer">
+      <span id="ah-last-stop" class="ah-meta">अंतिम Emergency Stop: —</span>
+      <button id="ah-disable-ui" type="button" class="ah-link-btn">Switch to Classic Summary Dialog</button>
+    </footer>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

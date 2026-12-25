@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none';" />
+  <title>Jasmine • Preview Mode &amp; Universal Undo</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>पहले देखें, फिर बदलें — Preview Mode &amp; Universal Undo</h1>
+      <p id="subtitle" class="muted">बदलने वाली फाइलें, गंतव्य और असर पहले देखें। जिन कामों को पलटा जा सकता है उनके लिए ही Undo मिलता है।</p>
+    </div>
+    <div class="topbar-actions">
+      <span id="versionBadge" class="pill">v3.6.0</span>
+      <button id="refreshBtn" class="btn secondary" type="button">Refresh</button>
+      <button id="fallbackBtn" class="btn secondary" type="button">Classic Summary</button>
+    </div>
+  </header>
+
+  <section id="banner" role="status" aria-live="polite" class="banner" hidden></section>
+
+  <section class="summary-grid">
+    <div class="stat-card">
+      <span class="stat-label">Pending Previews</span>
+      <strong id="pendingCount" class="stat-value">0</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Reversible Undo Ready</span>
+      <strong id="undoableCount" class="stat-value">0</strong>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Total Tracked Undo</span>
+      <strong id="totalUndoCount" class="stat-value">0</strong>
+    </div>
+  </section>
+
+  <main class="columns">
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>#51 Preview Mode — बदलाव प्रीव्यू</h2>
+          <p class="muted small">फ़ाइलें, गंतव्य, असर और अपरिवर्तनीय (Irreversible) चेतावनी पहले दिखती है।</p>
+        </div>
+        <button id="clearPreviewsBtn" class="btn secondary small-btn" type="button">Clear Previews</button>
+      </div>
+      <div id="previewList" class="item-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <h2>#17 Universal Undo — सुरक्षित वापसी</h2>
+          <p class="muted small">बाद में किया गया आपका एडिट हमेशा सुरक्षित रहेगा — बदली फ़ाइल पर Undo स्वतः रुक जाता है।</p>
+        </div>
+      </div>
+      <div id="undoList" class="item-list"></div>
+    </section>
+  </main>
+
+  <script src="panel.js"></script>
+</body>
+</html>

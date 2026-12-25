@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Jasmine Studio</title><link rel="stylesheet" href="studio.css"></head><body>
+<header><div><small>JASMINE / DESKTOP</small><h1>Studio</h1></div><nav><button id="personal" aria-pressed="true">Voice &amp; routine</button><button id="code" aria-pressed="false">Repair &amp; build</button></nav></header>
+<div id="notice" role="status">Local controls · Cloud requests require confirmation</div>
+<main id="awareness">
+<section><small>PERSONALIZATION</small><h2>Voice Beta</h2>
+<label><input id="delivery" type="checkbox"> Adapt tone and pace</label>
+<p>Use pauses, relative energy and direct cues like “धीरे बोलो”. The new analysis keeps no audio or transcripts. Say “normal speed” to reset the pace.</p>
+<label><input id="learn" type="checkbox"> Learn familiar times for conversation</label>
+<p>After three different days in a similar time slot, Jasmine can offer a short suggestion when you ask about plans. Local counts cover 21 days. Only a general hint goes into the voice prompt.</p>
+<label>Optional activity for this session
+<select id="activity"><option value="">Time only</option><option value="study">Study</option><option value="coding">Coding</option><option value="work">Work</option><option value="rest">Rest</option></select></label>
+<p>With learning on, one minute of active voice use counts toward the selected activity. After three days in this time slot, Studio can show one quiet suggestion per hour. Activity labels stay local.</p>
+<p id="days"></p>
+<div id="idea" hidden><strong id="suggestion"></strong><button id="dismiss">Dismiss</button></div>
+<div class="row"><button id="prefs" class="primary">Apply for next call</button><button id="forget">Clear routine</button></div>
+<p>Switches reset on lock, sign-out or restart. End an active call to stop its existing cues.</p></section>
+<section><small>ERROR WATCHER</small><h2>Watch a single editor</h2>
+<p>Only while Studio is open and this editor is in front. Reads accessible labels, so some terminal or canvas errors may be missed. Keeps only recognized codes in this window.</p>
+<div class="row"><select id="apps" aria-label="Editor"></select><button id="watch" class="primary">Allow watcher</button><button id="stop">Stop &amp; clear</button></div>
+<strong id="watchState"></strong><div id="history" role="status"></div>
+</section></main>
+<main id="build" hidden>
+<section><small>01 / DIAGNOSE</small><h2>Local diagnostics</h2>
+<p id="signals"></p><div class="row"><button id="logs">Check recent voice log</button><button id="choose" class="primary">Choose Jasmine folder</button></div>
+<button id="buildLog">Inspect a build log</button>
+<p>Reads the last 64 KB of one selected .log or .txt file locally. Only recognized codes are kept during this window.</p>
+<div id="issues"></div><p id="project">Choose the development root containing source/package.json.</p>
+<div id="files" hidden><select id="file" aria-label="Source file"></select><p id="symbols"></p>
+<details><summary>Inspect local source</summary><pre id="source"></pre></details></div></section>
+<section id="editor" hidden><small>02 / PREPARE</small><h2>One change at a time</h2>
+<p id="limits"></p>
+<select id="mode" aria-label="Edit mode"><option value="command">Local command</option><option value="replace">Exact code edit</option><option value="ai">AI repair or feature</option><option value="restore">Restore bundled source</option></select>
+<div id="command"><div class="row"><select id="kind" aria-label="Command type"><option value="reply">Text reply</option><option value="convert">Unit conversion</option><option value="threshold">Number check</option><option value="remove">Remove</option></select><input id="name" placeholder="Command name, e.g. focus" maxlength="24"></div>
+<div id="threshold" hidden><p>For a number you type, such as /score 65. No background monitoring.</p>
+<label>Threshold <input id="limit" type="number" value="60"></label>
+<label>Below <input id="below" maxlength="180"></label><label>At or above <input id="otherwise" maxlength="180"></label></div>
+<input id="reply" placeholder="Reply when you type /focus" maxlength="180">
+<div class="row" id="convert" hidden><label>Factor <input type="number" id="factor" value="1"></label><label>Offset <input type="number" id="offset" value="0"></label><label>Unit <input id="unit" maxlength="24"></label></div></div>
+<div id="replace" hidden><textarea id="find" placeholder="Exact original code" maxlength="1800"></textarea><textarea id="replacement" placeholder="Replacement" maxlength="1800"></textarea></div>
+<div id="ai" hidden><textarea id="request" maxlength="600" placeholder="Describe the bug or small feature. Do not enter private data."></textarea>
+<label><input type="checkbox" id="include"> Include recognized voice and selected build log codes</label>
+<p>Review the exact request before sending. It includes the selected source, your request, recent monitor and watcher codes. Keep private text out of commands.</p></div>
+<p id="restore" hidden>Compare with the packaged version. This can replace custom changes.</p>
+<button class="primary" id="prepare">Back up &amp; test</button></section>
+<section id="review" hidden><small>03 / REVIEW</small><h2 id="title"></h2><p id="reason"></p><pre id="diff"></pre><p id="tests"></p>
+<div class="row"><button id="send" hidden>Confirm Gemini request</button><button id="retest" hidden>Test again</button><button id="save" class="primary" hidden>Review save</button><button id="discard">Discard</button></div></section>
+<section id="restoreLast" hidden><h2>Latest source save</h2><p id="result"></p><button id="undo">Review undo</button></section>
+</main><script src="./ui.js"></script></body></html>

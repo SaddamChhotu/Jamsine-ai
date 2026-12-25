@@ -1,0 +1,19 @@
+{
+  "name": "Jasmine Remote",
+  "short_name": "Jasmine",
+  "description": "Talk to desktop Jasmine AI and control your laptop from your phone browser.",
+  "start_url": "/remote",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d14",
+  "theme_color": "#0b111c",
+  "icons": [
+    {
+      "src": "/remote/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

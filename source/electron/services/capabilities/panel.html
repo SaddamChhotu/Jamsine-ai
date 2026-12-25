@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none';" />
+  <title>Jasmine Features &amp; Status</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="fm-shell">
+    <header class="fm-header">
+      <div class="fm-title-block">
+        <div class="fm-badge-row">
+          <span class="fm-brand">JASMINE AI</span>
+          <span id="fm-version" class="fm-chip">v—</span>
+          <span id="fm-device" class="fm-chip fm-chip-accent">Desktop</span>
+        </div>
+        <h1>Features &amp; Live Status</h1>
+        <p class="fm-sub">हर सुविधा की वास्तविक स्थिति, डिवाइस सीमा और कस्टम स्किल्स का सुरक्षित नियंत्रण।</p>
+      </div>
+      <div class="fm-actions">
+        <div id="fm-updated" class="fm-meta">अंतिम जाँच: —</div>
+        <div class="fm-btn-row">
+          <button id="fm-refresh" type="button" class="fm-btn fm-btn-primary">Refresh</button>
+          <button id="fm-open-skills" type="button" class="fm-btn">Skills Editor</button>
+          <button id="fm-legacy" type="button" class="fm-btn fm-btn-ghost" title="पुरानी टेक्स्ट सूचना दिखाएँ">Classic Help</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="fm-banner" class="fm-banner" role="status" aria-live="polite" hidden></div>
+
+    <section class="fm-controls" aria-label="Search and filter capabilities">
+      <input id="fm-search" aria-label="सुविधा या स्किल खोजें" type="search" class="fm-search" placeholder="सुविधा या स्किल खोजें (Hindi / English)..." autocomplete="off" />
+      <div class="fm-filters" role="group" aria-label="Status filter">
+        <button type="button" class="fm-filter active" data-filter="all" aria-pressed="true">All <span id="cnt-all">0</span></button>
+        <button type="button" class="fm-filter" data-filter="ready" aria-pressed="false">Ready <span id="cnt-ready">0</span></button>
+        <button type="button" class="fm-filter" data-filter="off" aria-pressed="false">Off <span id="cnt-off">0</span></button>
+        <button type="button" class="fm-filter" data-filter="attention" aria-pressed="false">Needs Attention <span id="cnt-attention">0</span></button>
+        <button type="button" class="fm-filter" data-filter="unknown" aria-pressed="false">Unknown <span id="cnt-unknown">0</span></button>
+      </div>
+    </section>
+
+    <main tabindex="0" class="fm-main">
+      <section class="fm-group" id="sec-skills">
+        <div class="fm-group-head">
+          <h2>Custom Skills <span class="fm-group-note">(Desktop Switches)</span></h2>
+          <span id="cnt-group-skills" class="fm-group-count">0</span>
+        </div>
+        <div id="list-skills" class="fm-list"></div>
+      </section>
+
+      <section class="fm-group" id="sec-builtins">
+        <div class="fm-group-head">
+          <h2>Built-in Capabilities <span class="fm-group-note">(Read-Only · Dedicated Settings)</span></h2>
+          <span id="cnt-group-builtins" class="fm-group-count">0</span>
+        </div>
+        <div id="list-builtins" class="fm-list"></div>
+      </section>
+
+      <section class="fm-group" id="sec-tools">
+        <div class="fm-group-head">
+          <h2>Active Session Tools <span class="fm-group-note">(Registered in Current Session)</span></h2>
+          <span id="cnt-group-tools" class="fm-group-count">0</span>
+        </div>
+        <div id="list-tools" class="fm-list"></div>
+      </section>
+    </main>
+
+    <footer class="fm-footer">
+      <span class="fm-footer-note">सुरक्षा व सिस्टम सेटिंग्स केवल उनके मुख्य मेन्यू से बदलती हैं।</span>
+      <button id="fm-disable-ui" type="button" class="fm-link-btn">Switch back to Classic Status Dialog</button>
+    </footer>
+  </div>
+  <script src="panel.js"></script>
+</body>
+</html>

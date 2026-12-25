@@ -1,0 +1,28 @@
+{
+  "name": "jasmine_ai",
+  "productName": "Jasmine AI",
+  "version": "3.20.0",
+  "description": "Jasmine AI - Your private personal desktop assistant.",
+  "author": "Jasmine AI",
+  "main": "electron/main.js",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^1.41.0",
+    "@jitsi/robotjs": "^0.6.21",
+    "axios": "^1.13.6",
+    "better-sqlite3": "12.11.1",
+    "dotenv": "^17.2.3",
+    "exceljs": "^4.4.0",
+    "js-yaml": "^4.3.2",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.11.0",
+    "mime-types": "^3.0.2",
+    "open": "^11.0.0",
+    "pdf-parse": "^2.4.5",
+    "qrcode": "^1.5.4",
+    "screenshot-desktop": "^1.15.3",
+    "systeminformation": "^5.31.1",
+    "ws": "^8.21.3"
+  }
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Jasmine · Tool Manager &amp; Personal Plugin Store</title>
+<link rel="stylesheet" href="panel.css">
+<script src="panel.js" defer></script>
+</head><body>
+<header><div><small>JASMINE &nbsp; / &nbsp; PERSONAL WORKSPACE</small>
+<h1>Tool Manager</h1></div><button id="refresh">↻ &nbsp;Refresh</button></header>
+<nav aria-label="View">
+<button id="mine" aria-pressed="true">My tools</button>
+<button id="store" aria-pressed="false">Personal Plugin Store</button>
+<button id="builder" aria-pressed="false">Skill Builder</button>
+<button id="photoTab" aria-pressed="false">AI Tool Builder</button>
+<button id="cost" aria-pressed="false">API costs</button>
+</nav>
+<main>
+<div class="line" id="filters"><p id="summary"></p><input id="search" type="search" placeholder="Search by name or use" aria-label="Search tools"></div>
+<p role="status" id="status"></p>
+<aside id="health" hidden aria-label="Tool health"></aside>
+<section id="photoBuilder" hidden aria-label="AI Tool Builder">
+  <form class="compose-box" id="photoForm">
+    <small>AI TOOL BUILDER &nbsp; / &nbsp; LOCAL TEMPLATE</small>
+    <h2>Batch photo compressor</h2>
+    <p>Make new JPEG copies from selected PNG or JPEG photos. Keep original dimensions. Skip photos that cannot meet both limits.</p>
+    <p class="needs" id="photoRuntime"></p>
+    <div class="photoControls">
+      <label>Maximum size in KiB<input id="photoSize" type="number" min="16" max="4096" step="1" value="200" required></label>
+      <label>Minimum JPEG quality<select id="photoQuality">
+        <option>95</option><option>90</option><option>85</option><option>80</option><option selected>75</option><option>70</option><option>65</option><option>60</option>
+      </select></label>
+      <button class="primary" id="photoDemo">Build &amp; test sample</button>
+    </div>
+    <p>1 KiB = 1,024 bytes · Quality starts at 95 and drops in steps of 5. No upload, no model call, ₹0.</p>
+  </form>
+  <div class="compose-box" id="photoPreview" hidden aria-live="polite"></div>
+</section>
+<section id="photoResults" class="compose-box" hidden aria-live="polite"></section>
+<section id="budget" hidden aria-label="API Cost Manager">
+  <div class="compose-box">
+    <div class="heading"><small>GEMINI &nbsp; / &nbsp; TODAY</small><span class="tag" id="costDate"></span></div>
+    <div class="amounts" aria-live="polite">
+      <div>Estimated cost<strong id="spent">—</strong></div>
+      <div>Remaining<strong id="left">—</strong></div>
+      <div>API attempts<strong id="calls">—</strong></div>
+    </div>
+    <progress id="usage" aria-label="Estimated share used" max="1" value="0"></progress>
+    <p id="mix"></p>
+  </div>
+  <form id="costForm" class="compose-box">
+    <h2>Daily budget</h2>
+    <label>Limit in ₹ · Leave empty for no limit. Set 0 to pause new Gemini requests.
+      <input id="cap" type="number" min="0" max="1000000" step="0.01" placeholder="No limit">
+    </label>
+    <p>Estimated ₹ per attempt · Starting rates are examples. Edit them to match your usage.</p>
+    <div class="rates">
+      <label>Standard<input id="standard" type="number" min="0.01" max="10000" step="0.01" required></label>
+      <label>Flash Lite<input id="lite" type="number" min="0.01" max="10000" step="0.01" required></label>
+      <label>Voice<input id="voiceRate" type="number" min="0.01" max="10000" step="0.01" required></label>
+    </div>
+    <label class="smart"><input id="smart" type="checkbox"> Smart Model Router · Prefer Flash Lite for short, low-thinking first messages when its estimate is lower. Create titles locally.</label>
+    <p>Local tools, time, date and basic maths work without a Gemini request. Model retries stay on Gemini.</p>
+    <footer><button type="submit" class="primary" id="applyCost">Review settings</button></footer>
+    <p>Resets at local midnight. Attempts include retries, live connections and speech requests. Existing streams may continue. These estimates are separate from your Google bill.</p>
+  </form>
+</section>
+<section id="build" hidden aria-label="Skill Builder">
+  <div class="compose-box">
+    <small>SMART TOOL SELECTION</small>
+    <h2>What would you like to do?</h2>
+    <p>Search in Hindi, Hinglish or English. Use “phir” to join commands.</p>
+    <form id="lookup"><input type="text" aria-label="Task" id="task" maxlength="240" placeholder="duplicate lines hatao phir shabd gino" required>
+    <button class="primary" type="submit">Find tools</button></form>
+    <div id="examples"><button>शब्द गिनो</button><button>duplicate lines hatao phir shabd gino</button><button>Clean spacing → Character count</button></div>
+  </div>
+  <div class="compose-box">
+    <small>MANUAL SELECTION</small>
+    <h2>Choose the order</h2>
+    <p>Use two or three installed tools. Put a count last.</p>
+    <div id="steps"></div>
+    <footer><button id="preview">Preview steps</button></footer>
+  </div>
+  <div class="compose-box" id="plan" aria-live="polite" hidden></div>
+</section>
+<section id="list" aria-label="Tools"></section>
+</main>
+<dialog id="try"><form method="dialog">
+<small>LOCAL TEST</small><h2 id="tryName"></h2>
+<label>Input<textarea id="input" maxlength="12000" rows="4" required></textarea></label>
+<label>Result<output id="result" aria-live="polite"></output></label>
+<footer><button id="close" type="button">Close</button><button id="run" type="submit" class="primary">Run tool</button></footer>
+</form></dialog>
+</body></html>

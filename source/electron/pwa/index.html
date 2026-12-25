@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b111c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Jasmine Remote</title>
+  <link rel="manifest" href="/remote/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/remote/icon.svg">
+  <link rel="apple-touch-icon" href="/remote/icon.svg">
+  <link rel="stylesheet" href="/remote/styles.css">
+  <script src="/remote/app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-wrap">
+      <img src="/remote/icon.svg" alt="" width="30" height="30" class="brand-icon">
+      <div class="brand-text">
+        <h1>Jasmine</h1>
+        <p id="host-subtitle" class="host-subtitle" role="status" aria-live="polite">
+          <span id="conn-dot" class="status-dot" data-state="offline" aria-hidden="true"></span>
+          <span id="conn-label">Offline</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-header-call" type="button" class="btn-call-header" hidden>Call</button>
+      <button id="btn-reconnect" type="button" class="btn-secondary btn-compact" hidden>Retry</button>
+      <button id="btn-stop-audio" type="button" class="btn-warn btn-compact" hidden>Stop</button>
+      <button id="btn-menu" type="button" class="icon-btn-sm" popovertarget="header-menu" popovertargetaction="toggle" aria-label="Open remote options menu">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+      </button>
+
+      <div id="header-menu" popover="auto" class="menu-popover">
+        <div class="menu-section">
+          <label for="select-model" class="menu-label">Gemini Model (<span id="meta-model-active">--</span>)</label>
+          <select id="select-model" class="select-input select-compact">
+            <option value="">Laptop Default</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-3.5-flash-lite">Gemini 3.5 Lite</option>
+          </select>
+        </div>
+        <div class="menu-section menu-grid-2">
+          <div>
+            <label for="select-voice" class="menu-label">Voice Character</label>
+            <select id="select-voice" class="select-input select-compact">
+              <option value="auto">Auto (Desktop)</option>
+              <option value="aoede">Jasmine (Female)</option>
+              <option value="charon">Jarvis (Male)</option>
+            </select>
+          </div>
+          <div>
+            <label for="select-voice-engine" class="menu-label">Voice Style</label>
+            <select id="select-voice-engine" class="select-input select-compact">
+              <option value="auto">Auto (Desktop)</option>
+              <option value="live">Live Expressive</option>
+              <option value="tts">Classic TTS</option>
+            </select>
+          </div>
+        </div>
+        <div class="menu-meta">
+          <span id="meta-voice-sync" class="meta-chip" title="Active Desktop voice profile">Voice: Auto</span>
+          <span id="meta-activity" class="meta-chip" role="status" aria-live="polite">Idle</span>
+          <span id="meta-lock" class="meta-chip meta-chip-warn" hidden>Laptop Locked</span>
+        </div>
+        <div class="menu-actions">
+          <button id="btn-speak-toggle" type="button" class="btn-secondary menu-btn" aria-pressed="true">Voice Reply: On</button>
+          <button id="btn-clear-chat" type="button" class="btn-secondary menu-btn">Clear Chat History</button>
+          <button id="btn-install" type="button" class="btn-secondary menu-btn" hidden>Install App to Home Screen</button>
+          <button id="btn-settings" type="button" class="btn-secondary menu-btn">Connection &amp; Pairing Setup</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <section id="connect-view" class="connect-section" aria-labelledby="connect-heading">
+      <div class="connect-card">
+        <div id="connected-summary" class="connected-summary" hidden>
+          <span class="badge-chip badge-ok">Phone Paired</span>
+          <h2>Connection Active</h2>
+          <dl class="conn-dl">
+            <div><dt>Laptop</dt><dd id="setup-host-val">--</dd></div>
+            <div><dt>Phone</dt><dd id="setup-device-val">--</dd></div>
+            <div><dt>Server</dt><dd id="setup-server-val">--</dd></div>
+          </dl>
+          <div class="connect-actions">
+            <button id="btn-back-workspace" type="button" class="btn-primary">Back to Jasmine</button>
+            <button id="btn-unpair" type="button" class="btn-danger">Forget Phone</button>
+          </div>
+        </div>
+
+        <div id="pair-prompt-box" class="pair-prompt-box">
+          <span class="badge-chip">Browser Remote</span>
+          <h2 id="connect-heading">Pair with Laptop Jasmine</h2>
+          <p class="muted-copy">Scan QR from Laptop Camera or connect directly over Home Wi-Fi / 4G / 5G.</p>
+
+          <div id="approval-box" class="approval-box" hidden>
+            <p class="approval-label">1-Time Laptop Approval Code</p>
+            <p id="pairing-code-display" class="approval-code" aria-live="polite">------</p>
+            <p class="approval-hint">Match this 6-digit code and click <strong>Allow this phone</strong> on your laptop once.</p>
+          </div>
+
+          <p id="connect-error" class="inline-alert" role="alert" hidden></p>
+
+          <div class="connect-actions">
+            <button id="btn-pair-connect" type="button" class="btn-primary">Connect &amp; Pair Laptop</button>
+            <button id="btn-regen-code" type="button" class="btn-secondary">New Code</button>
+          </div>
+        </div>
+
+        <details id="manual-setup-details" class="manual-details">
+          <summary>Manual Setup / Switch Laptop</summary>
+          <form id="manual-form" class="manual-form">
+            <div class="field-group">
+              <label for="input-pair-link">Paste Copy Pair Link (optional)</label>
+              <input id="input-pair-link" type="password" placeholder="https://.../remote#pair=... or jasmine://pair?..." autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field-group">
+              <label for="input-server-url">Remote Server URL</label>
+              <input id="input-server-url" type="url" placeholder="https://jasmine-mobile-remote....workers.dev" autocomplete="url">
+            </div>
+            <div class="field-group">
+              <label for="input-token">Pairing Token (48-char hex)</label>
+              <input id="input-token" type="password" placeholder="48-character security token" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field-group">
+              <label for="input-device-name">Phone Label</label>
+              <input id="input-device-name" type="text" maxlength="64" placeholder="Chrome (Android)" autocomplete="off">
+            </div>
+            <div class="manual-form-actions">
+              <button type="submit" class="btn-primary">Save &amp; Connect</button>
+            </div>
+          </form>
+        </details>
+
+        <p id="ios-install-tip" class="ios-tip" hidden>iPhone tip: Tap <strong>Share</strong> &rarr; <strong>Add to Home Screen</strong> in Safari to install permanently.</p>
+      </div>
+    </section>
+
+    <div id="workspace-view" class="workspace-view" hidden>
+      <nav class="tab-nav" aria-label="Remote workspace tabs">
+        <div role="tablist" class="tab-list" aria-label="Workspace sections">
+          <button id="tab-talk" role="tab" type="button" class="tab-btn" aria-selected="true" aria-controls="panel-talk" tabindex="0">Talk</button>
+          <button id="tab-screen" role="tab" type="button" class="tab-btn" aria-selected="false" aria-controls="panel-screen" tabindex="-1">Screen</button>
+          <button id="tab-control" role="tab" type="button" class="tab-btn" aria-selected="false" aria-controls="panel-control" tabindex="-1">Control</button>
+          <button id="tab-files" role="tab" type="button" class="tab-btn" aria-selected="false" aria-controls="panel-files" tabindex="-1">Files</button>
+        </div>
+      </nav>
+
+      <div id="reminder-notices" role="log" aria-label="Due reminders" aria-live="polite"></div>
+
+      <section id="panel-talk" role="tabpanel" aria-labelledby="tab-talk" class="tab-panel talk-panel">
+        <div id="workspace-bar" class="workspace-bar">
+          <button id="btn-workspace-picker" type="button" class="workspace-picker-btn" aria-label="Switch Desktop chat or project">
+            <span id="workspace-dot" class="ws-dot" aria-hidden="true"></span>
+            <span id="workspace-label" class="ws-label">Synced Chat</span>
+            <span class="ws-chev" aria-hidden="true">&#9662;</span>
+          </button>
+          <button id="btn-mobile-new-chat" type="button" class="btn-secondary btn-compact" title="Start a new chat on laptop">+ New</button>
+        </div>
+
+        <div class="quick-prompts" aria-label="Quick laptop commands">
+          <button type="button" class="prompt-chip" data-prompt="Laptop screen par abhi kya khula hai?">Screen Check</button>
+          <button type="button" class="prompt-chip" data-prompt="Laptop status (CPU, RAM, battery) batao">PC Status</button>
+          <button type="button" class="prompt-chip" data-prompt="Chrome kholo">Open Chrome</button>
+          <button type="button" class="prompt-chip" data-prompt="Meri yaadein aur tasks check karo">My Tasks</button>
+        </div>
+
+        <div id="chat-feed" class="chat-feed" aria-live="polite" aria-label="Conversation messages"></div>
+
+        <div id="talk-status-bar" class="talk-status-bar" role="status" aria-live="polite" hidden>
+          <span id="talk-status-text" class="talk-status-text"></span>
+          <button id="btn-dismiss-talk-status" type="button" class="dismiss-chip" aria-label="Dismiss status message">&times;</button>
+        </div>
+
+        <form id="chat-form" class="talk-composer">
+          <div id="pending-photo-bar" class="pending-photo-bar" hidden>
+            <img id="pending-photo-preview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="Selected photo preview" width="44" height="44">
+            <span id="pending-photo-label">Photo ready</span>
+            <button id="btn-clear-photo" type="button" class="btn-secondary btn-compact">Remove</button>
+          </div>
+          <div class="composer-row">
+            <input id="input-gallery" type="file" accept="image/*" hidden>
+            <input id="input-camera" type="file" accept="image/*" capture="environment" hidden>
+            <input id="input-doc-file" type="file" accept=".pdf,.txt,.md,.csv,.json,.log,.xml,.html,.js,.ts,.py,application/pdf,text/*" hidden>
+            <input id="input-chat-file" type="file" hidden>
+            <button id="btn-attach-menu" type="button" class="icon-btn" popovertarget="attach-popover" popovertargetaction="toggle" aria-label="Attach photo or file" title="Attach photo or file">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+            </button>
+            <div id="attach-popover" popover="auto" class="attach-popover">
+              <button id="btn-attach-camera" type="button" class="btn-secondary menu-btn">Camera Photo</button>
+              <button id="btn-attach-gallery" type="button" class="btn-secondary menu-btn">Choose from Gallery</button>
+              <button id="btn-attach-doc" type="button" class="btn-secondary menu-btn">Ask About File (PDF / TXT)</button>
+              <button id="btn-attach-file" type="button" class="btn-secondary menu-btn">Send File to Laptop</button>
+            </div>
+            <label for="chat-input" class="visually-hidden">Message Jasmine on your laptop</label>
+            <textarea id="chat-input" rows="1" maxlength="8000" placeholder="Ask Jasmine..."></textarea>
+            <button id="btn-mic" type="button" class="mic-btn" aria-pressed="false" aria-label="Hold or tap to record voice message">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+              <span id="mic-label"></span>
+            </button>
+            <button id="btn-mic-cancel" type="button" class="btn-danger btn-compact mic-cancel-btn" hidden aria-label="Cancel recording" title="Cancel voice recording">&times;</button>
+            <button id="btn-send" type="submit" class="btn-primary send-btn" aria-label="Send message">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" class="tab-panel scroll-panel" hidden>
+        <div class="panel-toolbar">
+          <div class="toolbar-group">
+            <button id="btn-screen-stream" type="button" class="btn-primary btn-compact" aria-pressed="false">Live Stream</button>
+            <button id="btn-screen-once" type="button" class="btn-secondary btn-compact">Snap</button>
+            <label for="screen-quality" class="visually-hidden">Screen quality</label>
+            <select id="screen-quality" class="select-input select-compact">
+              <option value="smooth">Fast</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="crisp">HD</option>
+            </select>
+            <label for="screen-zoom" class="visually-hidden">Zoom level</label>
+            <select id="screen-zoom" class="select-input select-compact">
+              <option value="1" selected>1x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+              <option value="2.5">2.5x</option>
+            </select>
+            <label for="screen-click-mode" class="visually-hidden">Touch mode</label>
+            <select id="screen-click-mode" class="select-input select-compact">
+              <option value="screen_click" selected>Tap=Click</option>
+              <option value="screen_double_click">Double</option>
+              <option value="screen_right_click">Right</option>
+              <option value="trackpad">Trackpad</option>
+            </select>
+            <button id="btn-screen-fullscreen" type="button" class="btn-secondary btn-compact" aria-pressed="false">Fullscreen</button>
+            <span id="screen-fps" class="meta-chip">Idle</span>
+          </div>
+        </div>
+
+        <div id="screen-viewport" class="screen-viewport">
+          <button id="btn-screen-exit-fs" type="button" class="btn-secondary btn-compact screen-exit-fs" hidden>Exit Fullscreen</button>
+          <div id="screen-stage" class="screen-stage">
+            <img id="screen-img" alt="Live laptop screen view" class="screen-img" hidden>
+            <span id="tap-ripple" class="tap-ripple" hidden></span>
+            <p id="screen-placeholder" class="screen-placeholder">Loading laptop screen...</p>
+          </div>
+        </div>
+
+        <form id="remote-type-form" class="remote-type-bar">
+          <label for="remote-type-input" class="visually-hidden">Type text on laptop</label>
+          <input id="remote-type-input" type="text" maxlength="1000" placeholder="Type text into active laptop window...">
+          <button type="submit" class="btn-primary btn-compact">Type</button>
+        </form>
+
+        <details class="shortcuts-details">
+          <summary>Keyboard &amp; Shortcuts (Enter, Ctrl+C/V, Win, Scroll)</summary>
+          <div class="quick-keys-grid" role="group" aria-label="Laptop keyboard and shortcuts">
+            <button type="button" class="btn-secondary btn-key" data-key="enter">Enter</button>
+            <button type="button" class="btn-secondary btn-key" data-key="backspace">Bksp</button>
+            <button type="button" class="btn-secondary btn-key" data-key="escape">Esc</button>
+            <button type="button" class="btn-secondary btn-key" data-key="tab">Tab</button>
+            <button type="button" class="btn-secondary btn-key" data-key="space">Space</button>
+            <button type="button" class="btn-secondary btn-key" data-key="alt_tab">Alt+Tab</button>
+            <button type="button" class="btn-secondary btn-key" data-key="win">Win</button>
+            <button type="button" class="btn-secondary btn-key" data-key="win_d">Win+D</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_c">Ctrl+C</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_v">Ctrl+V</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_a">Ctrl+A</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_z">Ctrl+Z</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_s">Ctrl+S</button>
+            <button type="button" class="btn-secondary btn-key" data-key="ctrl_w">Ctrl+W</button>
+            <button type="button" class="btn-secondary btn-key" data-key="up">Up</button>
+            <button type="button" class="btn-secondary btn-key" data-key="down">Down</button>
+            <button type="button" class="btn-secondary btn-key" data-key="left">Left</button>
+            <button type="button" class="btn-secondary btn-key" data-key="right">Right</button>
+            <button type="button" class="btn-secondary btn-key" data-scroll="260">Scroll +</button>
+            <button type="button" class="btn-secondary btn-key" data-scroll="-260">Scroll -</button>
+          </div>
+        </details>
+      </section>
+
+      <section id="panel-control" role="tabpanel" aria-labelledby="tab-control" class="tab-panel scroll-panel" hidden>
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2>Laptop Status</h2>
+              <button id="btn-refresh-stats" type="button" class="btn-secondary btn-compact">Refresh</button>
+            </div>
+            <dl id="stats-grid" class="stats-list">
+              <div><dt>CPU</dt><dd id="stat-cpu">--</dd></div>
+              <div><dt>RAM</dt><dd id="stat-ram">--</dd></div>
+              <div><dt>Battery</dt><dd id="stat-bat">--</dd></div>
+              <div><dt>Active Window</dt><dd id="stat-app">--</dd></div>
+            </dl>
+          </article>
+
+          <article class="card">
+            <h2>Quick Launch Apps &amp; URL</h2>
+            <div class="apps-grid">
+              <button type="button" class="btn-secondary btn-compact" data-open-app="chrome">Chrome</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="explorer">Explorer</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="notepad">Notepad</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="calc">Calculator</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="settings">Settings</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="vscode">VS Code</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="terminal">Terminal</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="taskmgr">Task Mgr</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="spotify">Spotify</button>
+              <button type="button" class="btn-secondary btn-compact" data-open-app="whatsapp">WhatsApp</button>
+            </div>
+            <form id="open-url-form" class="inline-form">
+              <label for="input-open-url" class="visually-hidden">Open website URL on laptop</label>
+              <input id="input-open-url" type="url" placeholder="https://youtube.com — open on laptop">
+              <button type="submit" class="btn-primary btn-compact">Open URL</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Media &amp; Power Controls</h2>
+            <div class="action-grid">
+              <button type="button" class="btn-secondary" data-pc-action="volume_down">Vol -</button>
+              <button type="button" class="btn-secondary" data-pc-action="volume_mute">Mute</button>
+              <button type="button" class="btn-secondary" data-pc-action="volume_up">Vol +</button>
+              <button type="button" class="btn-secondary" data-pc-action="media_prev">Prev</button>
+              <button type="button" class="btn-secondary" data-pc-action="media_play_pause">Play / Pause</button>
+              <button type="button" class="btn-secondary" data-pc-action="media_next">Next</button>
+              <button type="button" class="btn-warn" data-confirm-action="lock_screen">Lock Screen</button>
+              <button type="button" class="btn-warn" data-confirm-action="sleep_pc">Sleep PC</button>
+              <button type="button" class="btn-danger" data-confirm-action="shutdown_pc">Shutdown (30s)</button>
+              <button type="button" class="btn-secondary" data-pc-action="shutdown_abort">Abort Shutdown</button>
+            </div>
+            <p id="pc-action-feedback" class="muted-copy" role="status" aria-live="polite"></p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Open Windows</h2>
+              <button id="btn-refresh-windows" type="button" class="btn-secondary btn-compact">Refresh</button>
+            </div>
+            <ul id="windows-list" class="clean-list" aria-label="Open laptop windows"></ul>
+          </article>
+
+          <article class="card">
+            <details class="card-details">
+              <summary class="card-details-summary">Active Processes (<span id="processes-count">0</span>)</summary>
+              <div class="card-details-body">
+                <div class="card-head">
+                  <span class="muted-copy">Top running laptop tasks</span>
+                  <button id="btn-refresh-processes" type="button" class="btn-secondary btn-compact">Refresh</button>
+                </div>
+                <ul id="processes-list" class="clean-list" aria-label="Running laptop processes"></ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="card">
+            <details class="card-details">
+              <summary class="card-details-summary">Run Safe Laptop Command</summary>
+              <div class="card-details-body">
+                <form id="run-command-form" class="inline-form">
+                  <label for="input-run-command" class="visually-hidden">PowerShell command</label>
+                  <input id="input-run-command" type="text" maxlength="800" placeholder="e.g. Get-Date or ipconfig">
+                  <button type="submit" class="btn-primary btn-compact">Run</button>
+                </form>
+                <pre id="command-output" class="cmd-output" role="region" aria-label="Command output" tabindex="0" hidden><code></code></pre>
+              </div>
+            </details>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Clipboard Sync</h2>
+              <button id="btn-clip-read" type="button" class="btn-secondary btn-compact">Pull PC</button>
+            </div>
+            <form id="clipboard-form" class="stack-form">
+              <label for="input-clipboard" class="visually-hidden">Clipboard text</label>
+              <textarea id="input-clipboard" rows="3" placeholder="Read or send clipboard text between phone &amp; laptop..."></textarea>
+              <button type="submit" class="btn-primary btn-compact">Push to Laptop Clipboard</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2>Notes, Tasks &amp; Reminders</h2>
+              <button id="btn-refresh-org" type="button" class="btn-secondary btn-compact">Sync</button>
+            </div>
+
+            <p id="org-error" class="inline-alert" role="alert" hidden></p>
+            <h3>Quick Note</h3>
+            <form id="add-note-form" class="inline-form">
+              <label for="input-new-note" class="visually-hidden">New note</label>
+              <input id="input-new-note" type="text" maxlength="500" placeholder="Save a quick note on laptop...">
+              <button type="submit" class="btn-primary btn-compact">Add Note</button>
+            </form>
+            <p id="note-error" class="inline-alert" role="alert" hidden></p>
+            <ul id="notes-list" class="clean-list" aria-label="Laptop notes"></ul>
+
+            <h3>Tasks</h3>
+            <form id="add-task-form" class="inline-form">
+              <label for="input-new-task" class="visually-hidden">New task</label>
+              <input id="input-new-task" type="text" maxlength="200" placeholder="Add quick task on laptop...">
+              <button type="submit" class="btn-primary btn-compact">Add Task</button>
+            </form>
+            <p id="task-error" class="inline-alert" role="alert" hidden></p>
+            <ul id="tasks-list" class="clean-list" aria-label="Laptop tasks"></ul>
+
+            <h3>Add Reminder / Timer</h3>
+            <form id="add-reminder-form" class="reminder-form">
+              <label for="input-rem-title" class="visually-hidden">Reminder text</label>
+              <input id="input-rem-title" type="text" maxlength="200" placeholder="Remind me to...">
+              <label for="select-rem-delay" class="visually-hidden">Delay</label>
+              <select id="select-rem-delay" class="select-input select-compact">
+                <option value="60">1 min</option>
+                <option value="300" selected>5 min</option>
+                <option value="900">15 min</option>
+                <option value="1800">30 min</option>
+                <option value="3600">1 hour</option>
+              </select>
+              <button type="submit" class="btn-primary btn-compact">Set</button>
+            </form>
+            <p id="reminder-error" class="inline-alert" role="alert" hidden></p>
+            <ul id="reminders-list" class="clean-list" aria-label="Laptop reminders"></ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="panel-files" role="tabpanel" aria-labelledby="tab-files" class="tab-panel scroll-panel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h2>Send File to Laptop (max 10 MB)</h2>
+            <button id="btn-refresh-files" type="button" class="btn-secondary btn-compact">Refresh List</button>
+          </div>
+          <form id="upload-form" class="upload-row">
+            <label for="input-file-upload" class="visually-hidden">Choose file to upload to laptop</label>
+            <input id="input-file-upload" type="file" class="file-input">
+            <button id="btn-clear-file-pick" type="button" class="btn-secondary btn-compact" hidden aria-label="Clear selected file">Clear</button>
+            <button id="btn-upload-file" type="submit" class="btn-primary btn-compact">Upload to PC</button>
+          </form>
+          <label class="inline-check">
+            <input id="chk-upload-quiet" type="checkbox">
+            <span>Keep out of Chat (Files list only)</span>
+          </label>
+          <div id="upload-progress-wrap" class="progress-wrap" hidden>
+            <label for="upload-progress" id="upload-progress-label">Uploading...</label>
+            <progress id="upload-progress" max="100" value="0"></progress>
+          </div>
+          <div id="files-status-bar" class="files-status-bar" hidden>
+            <span id="files-status" class="muted-copy" role="status" aria-live="polite"></span>
+            <button id="btn-dismiss-files-status" type="button" class="dismiss-chip" aria-label="Dismiss file status">&times;</button>
+          </div>
+          <div class="files-filter-row">
+            <label for="input-files-search" class="visually-hidden">Search shared files</label>
+            <input id="input-files-search" type="search" placeholder="Search shared files...">
+            <button id="btn-ask-pc-file" type="button" class="btn-secondary btn-compact">Find PC File</button>
+          </div>
+          <ul id="files-list" class="files-list" aria-label="Shared laptop files"></ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="call-dialog" closedby="none" aria-labelledby="call-heading" class="call-dialog">
+    <div class="call-shell">
+      <header class="call-top">
+        <div>
+          <h1 id="call-heading" class="call-title">Jasmine Live Call</h1>
+          <p id="call-host-label" class="call-sub">Hands-Free Earbuds &amp; Voice Mode</p>
+        </div>
+        <div class="call-top-actions">
+          <span id="call-timer" class="call-timer" aria-label="Call duration">00:00</span>
+          <button id="btn-call-loop" type="button" class="btn-chip" aria-pressed="true">Auto-Listen: On</button>
+          <button id="btn-call-pocket" type="button" class="btn-chip" aria-pressed="false" title="Dark screen guard for pocket use">Pocket</button>
+          <button id="btn-call-minimize" type="button" class="btn-chip" title="Hide call overlay while staying connected">Hide</button>
+        </div>
+      </header>
+
+      <div class="call-center">
+        <button id="call-orb" type="button" class="call-orb" data-phase="idle" aria-label="Tap to send voice now or resume listening">
+          <span class="orb-aura orb-aura-1" aria-hidden="true"></span>
+          <span class="orb-aura orb-aura-2" aria-hidden="true"></span>
+          <span class="orb-ring" aria-hidden="true"></span>
+          <span id="call-orb-letter" class="orb-core" aria-hidden="true">J</span>
+        </button>
+        <div id="call-wave" class="call-wave" data-phase="idle" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <p id="call-state-text" class="call-state-text" role="status" aria-live="polite">Starting call...</p>
+        <div id="call-transcript-box" class="call-transcript-box" aria-live="polite">
+          <div id="call-history-list" class="call-history-list"></div>
+          <p id="call-user-caption" class="caption-user" hidden></p>
+          <p id="call-ai-caption" class="caption-ai">Speak naturally — Jasmine executes tasks on your laptop and replies with her Desktop voice.</p>
+        </div>
+      </div>
+
+      <footer class="call-controls">
+        <button id="btn-call-mute" type="button" class="btn-secondary call-ctrl-btn" aria-pressed="false">Mute Mic</button>
+        <button id="btn-call-send-now" type="button" class="btn-primary call-ctrl-btn">Send Turn</button>
+        <button id="btn-call-stop-tts" type="button" class="btn-warn call-ctrl-btn" hidden>Stop Voice</button>
+        <button id="btn-call-end" type="button" class="btn-danger call-ctrl-btn">End Call</button>
+      </footer>
+    </div>
+    <div id="pocket-shield" class="pocket-shield" hidden>
+      <div class="pocket-inner">
+        <p class="pocket-badge">Pocket Mode Active</p>
+        <p id="pocket-timer" class="pocket-timer">00:00</p>
+        <p id="pocket-state" class="pocket-state">Listening — screen touch locked</p>
+        <button id="btn-pocket-unlock" type="button" class="btn-secondary pocket-unlock-btn">Double-Tap to Unlock</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="workspace-dialog" closedby="any" aria-labelledby="workspace-title" class="modal-dialog ws-dialog">
+    <div class="ws-dialog-shell">
+      <header class="ws-dialog-head">
+        <h1 id="workspace-title" class="dialog-title">Desktop Chats &amp; Projects</h1>
+        <div class="ws-dialog-actions">
+          <button id="btn-workspace-refresh" type="button" class="btn-secondary btn-compact">Refresh</button>
+          <button id="btn-workspace-close" type="button" class="btn-secondary btn-compact">Close</button>
+        </div>
+      </header>
+      <div class="ws-dialog-body">
+        <div class="ws-section-head">
+          <span>Projects</span>
+          <button id="btn-workspace-new-general" type="button" class="btn-primary btn-compact">+ New Chat</button>
+        </div>
+        <div id="workspace-projects-list" class="ws-list"></div>
+        <div class="ws-section-head">
+          <span>Recent Chats</span>
+        </div>
+        <div id="workspace-chats-list" class="ws-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" closedby="any" aria-labelledby="confirm-title" class="modal-dialog">
+    <form method="dialog" class="dialog-form">
+      <h1 id="confirm-title" class="dialog-title">Confirm Action</h1>
+      <p id="confirm-body" class="dialog-body">Are you sure?</p>
+      <div class="dialog-actions">
+        <button id="confirm-cancel" type="submit" value="cancel" class="btn-secondary" autofocus>Cancel</button>
+        <button id="confirm-ok" type="submit" value="confirm" class="btn-danger">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
